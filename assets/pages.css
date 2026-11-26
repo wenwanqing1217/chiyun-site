@@ -140,6 +140,16 @@ footer a:hover{color:var(--ink2)}
    3) .center：收尾段（短文案 + 按钮）居中，制造收束感。 */
 .wrap.narrow{max-width:720px}
 .wrap.narrow .form{max-width:none}
+/* 版头统一居中：hero 的 kicker/标题/导语/按钮，以及每个 section 的 kicker+标题+导语。
+   卡片内的正文仍左对齐（分条说明居中会难读）。 */
+.hero{text-align:center}
+.hero .kicker{justify-content:center}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .actions{justify-content:center}
+section>.wrap>.kicker,section>.wrap.center .kicker{justify-content:center}
+section>.wrap>h2{text-align:center}
+section>.wrap>.lead{margin-left:auto;margin-right:auto}
+section>.wrap>p.lead{text-align:center}
 .wrap.center{text-align:center}
 .wrap.center h2,.wrap.center .lead{text-wrap:balance}
 .wrap.center .kicker{justify-content:center}
