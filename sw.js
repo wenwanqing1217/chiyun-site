@@ -1,4 +1,4 @@
-const CACHE = 'chiyun-console-v3';
+const CACHE = 'chiyun-console-v4';
 const SHELL = ['/console', '/manifest.webmanifest', '/assets/logo-mark.png', '/assets/icon-192.png', '/assets/icon-512.png'];
 
 self.addEventListener('install', e => {

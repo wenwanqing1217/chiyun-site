@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成品合作 · 炽云AI — 你出成品，我们出流量</title>
+<meta name="description" content="炽云AI成品合作：独立开发者/一人公司的成品网站、AI工具、SaaS可自助入驻。专属合作码、UTM跳转、成交回传，流量从哪来到哪单，查得到。">
+<link rel="canonical" href="https://chiyun-ai.com/products">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="assets/pages.css?v=20261126b">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/logo-mark.png" alt="">炽云<i>AI</i></a>
+  <div class="navlinks">
+    <a href="index.html">首页</a><a href="solutions.html">行业方案</a><a href="cases.html">案例/样板</a><a class="on" href="products.html">成品合作</a><a href="developers.html">开发者入驻</a><a href="recruit.html">合伙人招募</a><a href="rules.html">规则</a>
+  </div>
+  <a class="navcta" href="console.html?login=1">工作台</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">PRODUCT CO-OP · 成品合作</div>
+  <h1>你出成品，<span class="gt">我们出流量。</span></h1>
+  <p class="lead">独立开发者、一人公司、小团队做好的网站/AI 工具/SaaS，可以放到炽云AI 的流量入口。每个产品一个专属合作码：点击有记录、跳转带 UTM、成交可回传。不是“挂个友情链接”，是从哪来、成了几单，查得到。</p>
+  <div class="actions">
+    <a class="btn btn-w" href="#join">申请成品合作</a>
+    <a class="btn btn-o" href="#how">看怎么追踪</a>
+  </div>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">怎么合作</div>
+  <h2>四步，从入驻到结算</h2>
+  <div class="steps" style="margin-top:24px">
+    <div class="step"><h4>01 自助申请</h4><p>填产品名、网址、品类、合作方式；审核通过后发专属合作码和回传密钥。</p></div>
+    <div class="step"><h4>02 上架展示</h4><p>产品进入本站「成品合作」列表，客户点“访问产品”走你的专属跳转链接。</p></div>
+    <div class="step"><h4>03 点击/成交回传</h4><p>我们记录点击并带 UTM；客户在你站成交后，你调用回传接口报订单号、金额。</p></div>
+    <div class="step"><h4>04 月度结算</h4><p>按分成/CPA/CPC 对账；有回传才有成交，不靠口头说“这单是你们带来的”。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">已上架成品</div>
+  <h2>客户可以自己挑，不用只等平台派</h2>
+  <p class="lead">以下为通过审核的成品；点“访问产品”会走专属跳转，合作方能看到流量来自炽云AI。没有成品时显示招募中，不虚构产品。</p>
+  <div class="grid g3" id="productGrid" style="margin-top:24px">
+    <div class="card"><div class="meta">LOADING</div><h3>正在读取…</h3><p>成品列表从后台实时读取。</p></div>
+  </div>
+</div></section>
+
+<section id="track"><div class="wrap">
+  <div class="kicker">追踪与接口</div>
+  <h2>怎么知道是从我们这过去的</h2>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>专属跳转 + UTM</h3><p>本站所有成品链接都走 <code>/go/CPxxxxxx</code>。跳转时自动带：<br><code>utm_source=chiyun</code><br><code>utm_medium=product</code><br><code>utm_campaign=合作码</code><br><code>ref=合作码</code><br>你的网站分析工具可直接看到来源。</p></div>
+    <div class="card"><h3>成交回传（推荐）</h3><p>客户在你站付款后，由你的服务端 POST 回传订单。我们按合作码+订单号去重，按分成/CPA 计佣。没有回传的订单，不计入结算。</p></div>
+  </div>
+  <div class="note" style="margin-top:18px"><p><b>回传接口</b><br>
+  <code>POST https://chiyun-ai.com/api/product/postback</code><br>
+  请求头：<code>x-chiyun-code: CPxxxxxx</code>、<code>x-chiyun-secret: 审核后发放</code><br>
+  请求体：<code>{"order_id":"你的订单号","amount":199,"event":"paid"}</code><br>
+  返回：<code>{"ok":true,"recorded":true,"commission_amount":19.9}</code><br>
+  同一 <code>order_id</code> 重复回传只记一次；退款用 <code>"event":"refund"</code> 回传，佣金在结算时冲回。</p></div>
+  <div class="note" style="margin-top:12px"><p><b>合作方式</b>：分成（按成交额 %）、CPA（每单固定）、CPC（按有效点击，需先约定防刷规则）。比例/单价由双方在审核时确认，写进合作确认单；本站不公开你的商务底价。</p></div>
+</div></section>
+
+<section id="join"><div class="wrap narrow">
+  <div class="kicker">自助入驻</div>
+  <h2>填表，审核后发合作码</h2>
+  <p class="lead">不收费、不收入门费。审核看三件事：产品能正常访问、和 AI/OPC/开发者相关、合作方式写得清楚。</p>
+  <form class="form" id="prodForm">
+    <h3>成品合作申请</h3>
+    <div class="row">
+      <div class="field"><label>联系人</label><input name="name" maxlength="30" placeholder="你的称呼" required></div>
+      <div class="field"><label>手机号</label><input name="phone" maxlength="11" inputmode="numeric" placeholder="11 位手机号" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>微信（选填）</label><input name="wechat" maxlength="40" placeholder="方便对接"></div>
+      <div class="field"><label>产品品类</label><select name="category">
+        <option>AI工具</option><option>一人公司/OPC</option><option>SaaS</option><option>建站/小程序</option><option>算力/模型</option><option>其他成品</option>
+      </select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>产品名称</label><input name="product_name" maxlength="80" placeholder="如 一人付 / AI CRM" required></div>
+      <div class="field"><label>产品网址</label><input name="product_url" maxlength="300" placeholder="https://" required></div>
+    </div>
+    <div class="field"><label>一句话介绍</label><textarea name="description" maxlength="300" style="min-height:72px" placeholder="解决什么问题、适合谁用、怎么收费"></textarea></div>
+    <div class="row">
+      <div class="field"><label>合作方式</label><select name="commission_type">
+        <option value="revshare">按成交额分成</option>
+        <option value="cpa">按有效订单 CPA</option>
+        <option value="cpc">按有效点击 CPC</option>
+      </select></div>
+      <div class="field"><label>期望比例 / 单价</label><input name="commission_value" inputmode="decimal" placeholder="如 10（%）/ 20（元）"></div>
+    </div>
+    <div class="field"><label>备注（选填）</label><input name="note" maxlength="150" placeholder="如 需要先试用 / 有API文档"></div>
+    <label class="agree"><input type="checkbox" name="agreed" id="prodAgree"><span>我已阅读并同意 <a href="privacy.html" target="_blank">《隐私政策》</a> 与本页合作规则，理解合作码/回传密钥审核后发放、成交以回传为准。</span></label>
+    <button type="submit" id="prodBtn">提交申请</button>
+    <div class="err" id="prodErr"></div>
+    <div class="result" id="prodResult"><div class="small" id="prodMsg"></div></div>
+  </form>
+  <div class="note"><p><b>为什么不直接放外链？</b>直接外链无法证明流量来自炽云AI，也没法去重和结算。走专属跳转 + 回传，合作方和我们都能对账；客户也能看到产品来自哪个入口。</p></div>
+</div></section>
+
+<footer><div class="wrap"><div class="row2">
+  <span>© 2026 深圳市炽云人工智能有限公司 · 成品合作以审核确认单为准</span>
+  <span><a href="index.html">首页</a> · <a href="developers.html">开发者入驻</a> · <a href="recruit.html">合伙人招募</a> · <a href="privacy.html">隐私政策</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+  const grid=document.getElementById('productGrid');
+  fetch('/api/products',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(!j.ok) throw new Error(j.error||'读取失败');
+    const items=j.items||[];
+    if(!items.length){
+      grid.innerHTML='<div class="card" style="grid-column:1/-1"><div class="meta">首批招募</div><h3>还没有上架成品</h3><p>现在申请，审核通过后就是首批。客户点进来看到的是真实产品，不是占位图。</p><a class="btn btn-w" href="#join" style="margin-top:12px">申请成品合作</a></div>';
+      return;
+    }
+    grid.innerHTML=items.map(p=>'<div class="card"><div class="meta">'+esc(p.category||'AI工具')+' · '+esc(p.code||'')+'</div><h3>'+esc(p.product_name)+'</h3><p>'+esc(p.description||'—')+'</p><a class="btn btn-o" style="margin-top:14px" href="/go/'+encodeURIComponent(p.code)+'" target="_blank" rel="noopener">访问产品 →</a></div>').join('');
+  }).catch(()=>{grid.innerHTML='<div class="card" style="grid-column:1/-1"><h3>成品列表暂时不可用</h3><p>可直接加顾问企微，问最新上架产品。</p></div>'});
+
+  const f=document.getElementById('prodForm'); if(!f)return;
+  const err=document.getElementById('prodErr'),res=document.getElementById('prodResult'),btn=document.getElementById('prodBtn'),msg=document.getElementById('prodMsg');
+  f.addEventListener('submit',async ev=>{
+    ev.preventDefault(); err.textContent='';
+    const g=n=>f.querySelector('[name='+n+']').value.trim();
+    const body={name:g('name'),phone:g('phone'),wechat:g('wechat'),category:g('category'),product_name:g('product_name'),product_url:g('product_url'),description:g('description'),commission_type:g('commission_type'),commission_value:g('commission_value'),note:g('note')};
+    if(!/^1\d{10}$/.test(body.phone)){err.textContent='请填正确的 11 位手机号';return}
+    if(!/^https?:\/\//i.test(body.product_url)){err.textContent='产品网址必须以 http:// 或 https:// 开头';return}
+    if(!f.querySelector('[name=agreed]').checked){err.textContent='请先阅读并勾选同意《隐私政策》与《成品合作确认单》';return}
+    body.agreed=true;
+    btn.disabled=true;btn.textContent='提交中…';
+    try{
+      const r=await fetch('/api/product/apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      const j=await r.json();
+      if(!j.ok) throw new Error(j.error||'提交失败');
+      msg.textContent=j.message||'申请已提交，审核通过后会发合作码和回传密钥。';
+      res.style.display='block';btn.textContent='已提交';res.scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(e){
+      err.textContent=e.message.includes('Failed to fetch')?'网络异常，请重试':e.message;
+      btn.disabled=false;btn.textContent='提交申请';
+    }
+  });
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+})();
+</script>
+</body>
+</html>

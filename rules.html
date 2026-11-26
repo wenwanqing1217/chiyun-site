@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>炽云AI · 线上合伙人规则（v9 · 2026-11-25）</title>
+<meta name="description" content="炽云AI 线上合伙人规则：三层合伙人、佣金首月5%/续费2.5%、海外走量3%/1.5%、带教奖：新人首单佣金25%、最高100元、一次性、不扣下级。">
+<style>
+:root{--bg:#05070d;--panel:#0d1220;--line:rgba(255,255,255,.08);--ink:#f4f6fb;--mut:#8a93a8;--accent:#5b8cff;--au:linear-gradient(180deg,#a8c4ff 0%,#7aa2ff 38%,#5b8cff 72%,#38d6f5 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;position:relative}
+.au{background:var(--au);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:.04em;font-size:16px}
+.logo i{font-style:normal;color:var(--accent)}
+nav .cta{font-size:13px;padding:8px 18px;border:1px solid rgba(91,140,255,.5);border-radius:99px}
+nav .cta:hover{background:rgba(91,140,255,.14)}
+header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 18px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.25;letter-spacing:.01em}
+.sub{color:var(--mut);font-size:15px;margin-top:16px;max-width:720px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--mut)}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:5px 14px}
+main{padding:40px 0 20px}
+section{padding:34px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+section:last-child{border-bottom:none}
+h2{font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:.01em}
+h2 .no{color:var(--accent);font-size:13px;letter-spacing:.18em;display:block;margin-bottom:6px}
+.lead{color:var(--mut);font-size:14px;margin-bottom:18px}
+h3{font-size:15px;margin:20px 0 8px}
+p,li{font-size:14px;color:#c9d1e2}
+ul{list-style:none;margin:10px 0}
+li{padding:5px 0 5px 18px;position:relative;color:var(--mut)}
+li::before{content:"";position:absolute;left:0;top:16px;width:7px;height:1px;background:var(--accent)}
+li b{color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 8px}
+th{text-align:left;padding:10px 12px;color:var(--mut);font-weight:500;font-size:11.5px;letter-spacing:.1em;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);color:#c9d1e2;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td b{color:var(--ink)}
+tr:hover td{background:rgba(91,140,255,.04)}
+.note{border:1px solid rgba(91,140,255,.35);border-radius:12px;padding:18px 20px;background:linear-gradient(180deg,rgba(91,140,255,.06),transparent);margin:16px 0}
+.note.warn{border-color:rgba(255,180,90,.4);background:linear-gradient(180deg,rgba(255,180,90,.06),transparent)}
+.note p{font-size:13.5px;color:var(--mut)}
+.note b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.g{border:1px solid var(--line);border-radius:10px;padding:16px;background:rgba(255,255,255,.015)}
+.g h4{font-size:13px;margin-bottom:6px}
+.g p{font-size:12.5px;color:var(--mut);line-height:1.7}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:12px;text-align:center}
+footer a{color:var(--accent)}
+@media(max-width:640px){header{padding:48px 0 30px}section{padding:26px 0}table{font-size:12.5px}th,td{padding:9px 7px}}
+</style>
+<link rel="stylesheet" href="assets/site-nav.css">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo-mark.png" alt="">炽云<i>AI</i></a>
+    <div class="navlinks">
+      <a href="index.html">首页</a><a href="solutions.html">行业方案</a><a href="cases.html">案例/样板</a><a href="products.html">成品合作</a><a href="developers.html">开发者入驻</a><a href="recruit.html">合伙人招募</a><a class="on" href="rules.html">规则</a>
+    </div>
+    <a class="navcta" href="console.html?login=1">工作台</a>
+  </div>
+</nav>
+
+<header><div class="wrap">
+  <div class="tag">CHIYUN AI · PARTNER RULES</div>
+  <h1>线上合伙人规则<span class="au"> v9</span></h1>
+  <p class="sub">这份页面是炽云AI线上合伙人的公开规则摘要。签约时以《线上合伙人合作协议》及附件为准；本页与协议不一致的，以协议为准。</p>
+  <div class="meta"><span>生效：2026-11-25</span><span>适用：线上合伙人</span><span>两层封顶</span><span>不收入门费</span></div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="no">01</span>合作性质</h2>
+  <p class="lead">你是独立的推广服务方，不是公司员工。</p>
+  <ul>
+    <li>不坐班、不打卡、不发底薪、不缴社保；收入按成交佣金结算。</li>
+    <li>公司提供：签约与收款主体、报价与发票、客户归属系统、佣金记账、规则裁判、招募与培训资料。</li>
+    <li>客户交易在共绩（算了么）平台完成；公司按合同与共绩结算，再按本规则向你结算。</li>
+    <li>你以个人身份合作，需提供本人实名手机号与收款信息；佣金为<b>税前</b>，税费按国家规定处理。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">02</span>三种合伙人</h2>
+  <div class="grid">
+    <div class="g"><h4>L1 流量合伙人</h4><p>学生、宝妈、内容号、社群主、兼职。卖算力/API/标准品，报备转介绍。门槛最低，注册即入职。</p></div>
+    <div class="g"><h4>L2 行业合伙人</h4><p>AI短剧、生图电商、跨境、高校、建站、园区服务商。通过认证后可卖建站/OPC/公寓等认证业务线，可申请行业/区域保护。</p></div>
+    <div class="g"><h4>L3 资源合伙人</h4><p>GPU持有者、网吧、小机房、园区/物业。提供供给、场地、本地资源，按资源合作协议分成，不进销售层级。</p></div>
+    <div class="g"><h4>开发者/交付</h4><p>建站、小程序、自动化开发者。平台派单，交付拿合同额60%；自己谈的客户再叠销售佣金。</p></div>
+  </div>
+  <p class="lead" style="margin-top:6px">认证业务线（建站、OPC、公寓）需通过产品考核与一单陪跑后开通；未认证只能卖标准算力线。</p>
+</section>
+
+<section>
+  <h2><span class="no">03</span>佣金表</h2>
+  <p class="lead">一律按“客户实付金额”乘比例。首月＝客户首次成交当月；续费月＝第2个月起。</p>
+  <table>
+    <thead><tr><th>业务线</th><th class="r">首月</th><th class="r">续费月</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>GPU 算力</b>（弹性/Job）</td><td class="r"><b>5%</b></td><td class="r"><b>2.5%</b></td><td>客户月花 2000 → 首月 100，之后每月 50</td></tr>
+      <tr><td>裸金属整机/包月</td><td class="r"><b>5%</b></td><td class="r"><b>2.5%</b></td><td>单笔大，一单顶好几单</td></tr>
+      <tr><td>国内大模型 API</td><td class="r"><b>5%</b></td><td class="r"><b>2.5%</b></td><td>按量计费</td></tr>
+      <tr><td>海外模型 API（旗舰 9 折）</td><td class="r"><b>5%</b></td><td class="r"><b>2.5%</b></td><td>仅合规客户</td></tr>
+      <tr><td>海外模型 API（走量 8.5 折）</td><td class="r"><b>3%</b></td><td class="r"><b>1.5%</b></td><td>走量单单独口径，不按 5%</td></tr>
+      <tr><td>训力券申报服务</td><td class="r"><b>5%</b></td><td class="r"><b>2.5%</b></td><td>以合同/服务费为准</td></tr>
+      <tr><td>服务器整机售卖</td><td class="r"><b>2%</b></td><td class="r"><b>2%</b></td><td>一次性合同额；10 万单拿 2000</td></tr>
+      <tr><td>建站/开发服务（认证）</td><td class="r"><b>10%</b></td><td class="r"><b>5%</b></td><td>合同额/维护费</td></tr>
+      <tr><td>OPC 孵化/办公室（认证）</td><td class="r"><b>8%</b></td><td class="r"><b>6%</b></td><td>首月/续租租金</td></tr>
+      <tr><td>公寓出租（认证）</td><td class="r"><b>20%</b></td><td class="r"><b>10%</b></td><td>首月/续租租金</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p><b>退款/坏账：</b>对应佣金追回；已发奖金从后续佣金扣回。<b>报价：</b>统一由公司出，合伙人不改价、不私收款。</p></div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>带教奖</h2>
+  <p class="lead">一句话：你带的新人出首单，公司另发他首单佣金的 25%，单笔最高 100 元，一次性；不是拉人头。</p>
+  <ul>
+    <li>你邀来的人用你的邀请码注册，自动挂你名下；客户归属按首次报备锁定，不因换码改变。</li>
+    <li><b>触发：</b>新人首笔已确认订单满 500 元；公司按这一单佣金的 <b>25%</b> 另发给你，<b>单笔最高 100 元</b>。</li>
+    <li><b>一次性：</b>同一个新人只发一次；续费、复购不再发。下级拿满 100%，不从下级佣金里扣。</li>
+    <li><b>只算直接邀请：</b>新人的下级不给你钱；两层封顶，不做三级。</li>
+    <li>没有“下级≥2人、团队月流水≥5000”的门槛；只认新人真实首单，不按注册人数发。</li>
+    <li><b>不收入门费/升级费/加盟费；</b>奖励只认实际成交。</li>
+  </ul>
+  <div class="note"><p><b>为什么这样：</b>长期按层级抽，公司成本不可控。带教奖只奖励“把新人带出首单”，公司成本封顶 100 元/人，简单、可控、不碰多级；新人的续费佣金仍然只归新人自己。</p></div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>客户归属</h2>
+  <ul>
+    <li><b>一个手机号一份档案：</b>同一客户手机号只建一份档案，换推荐码/换人报备都不会新建第二条，也不自动改归属。</li>
+    <li><b>首次报备为准：</b>保护期内别人再报备会被系统拒绝；保护期后要变更，也只能由管理员书面审批、留原因和操作记录。</li>
+    <li><b>账单月保护 30 天：</b>首次报备起 30 天；之后每次成交/续费自动顺延 30 天。客户一直消费，归属一直是你的。已确认订单的佣金归属按下单时锁定，转客户不追溯。</li>
+    <li><b>大客户项目保护：</b>预计年流水 ≥ 5 万或整机 ≥ 2 台，可申请 180 天项目保护，管理员书面确认后生效。</li>
+    <li><b>离职/退出：</b>客户留公司；未结算佣金结清；之后不再发放；客户由公司交接。</li>
+    <li><b>飞单：</b>私下降价、私下收款、绕开报备成交，查实取消结算资格并追责；客户也拿不到 98 折与售后。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">06</span>结算与税</h2>
+  <ul>
+    <li>共绩按自然月结算，次月 15 日前出结算单；公司 3 个工作日内核对。</li>
+    <li>工作台金额是报备预估；正式佣金以共绩结算单实际流水核账为准，多退少补。</li>
+    <li>佣金<b>次月底前</b>发放；遇节假日顺延。</li>
+    <li>佣金为<b>税前</b>；个人按“劳务报酬/经营所得”依法处理，公司代扣代缴或要求合规发票/灵活用工结算凭证。</li>
+    <li>发放前需完成实名、收款信息、税务方式确认；未完成不发放。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">07</span>合规红线</h2>
+  <ul>
+    <li>海外模型只面向境外主体、离岸项目、完成线下签约的境内企业；话术不得出现“可试用”“国内可直接调用”。</li>
+    <li>不承诺“绝对不宕机”“百分百拿到补贴”“一定能批训力券”。</li>
+    <li>客户手机号仅用于报备、归属、结算与售后；不得外传、私存、骚扰。</li>
+    <li>不冒充公司员工、不伪造公司文件、不私刻公章、不私下收款。</li>
+    <li>违反红线：暂停结算、取消资格、追究法律责任；涉嫌违法的移送司法机关。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">08</span>协议与退出</h2>
+  <ul>
+    <li>加入前需阅读并同意《线上合伙人合作协议》与本规则；注册/申请页勾选即视为签署，系统留存时间。</li>
+    <li>任何一方可提前 7 天书面通知退出；已产生佣金按规则结清，未成交客户回公司公海。</li>
+    <li>连续 2 个月零报备，系统转“休眠”：保留客户归属，停发新单佣金；重新活跃可申请恢复。</li>
+    <li>争议先协商；协商不成，提交公司所在地有管辖权的人民法院。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">09</span>一句话</h2>
+  <div class="note"><p style="font-size:15px;color:var(--ink)">客户月花 2000，你首月拿 100，之后每月拿 50；客户一直用，你一直拿。带人有带教奖：新人首单，公司另发首单佣金25%，最高100元，一次性。不收入门费，不做三级，不承诺暴富——<b>佣金是当下的，本事是带走的。</b></p></div>
+  <p class="lead" style="margin-top:18px">有疑问：先看本页 → 再看工作台「佣金规则」→ 再问你的合伙人。规则以签署协议为准。</p>
+</section>
+
+</main>
+<footer><div class="wrap">炽云AI · 线上合伙人规则 v9 · 2026-11-25 · <a href="recruit.html">申请加入</a> · <a href="index.html">返回官网</a></div></footer>
+</body>
+</html>

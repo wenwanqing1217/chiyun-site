@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户登记 · 炽云AI — 报个手机号，锁 98 折</title>
+<meta name="description" content="炽云AI客户登记：只需报手机号，锁定 98 折与售后；下单、开票在共绩完成，订单号不用客户填，由顾问/合伙人登记业绩。">
+<link rel="canonical" href="https://chiyun-ai.com/bind">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="assets/pages.css?v=20261126b">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/logo-mark.png" alt="">炽云<i>AI</i></a>
+  <div class="navlinks">
+    <a href="index.html">首页</a><a href="solutions.html">行业方案</a><a href="cases.html">案例/样板</a><a href="products.html">成品合作</a><a href="developers.html">开发者入驻</a><a href="recruit.html">合伙人招募</a><a href="rules.html">规则</a>
+  </div>
+  <a class="navcta" href="console.html?login=1">工作台</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">CUSTOMER · 客户登记</div>
+  <h1>报个手机号，<span class="gt">锁 98 折。</span></h1>
+  <p class="lead">客户只做一件事：报手机号。下单、开票、售后在共绩平台完成；订单号不用你填，顾问/合伙人会在后台登记业绩。登记后享受 98 折口径、选型建议、环境部署与售后对接。</p>
+  <div class="actions">
+    <a class="btn btn-w" href="#reg">立即登记</a>
+    <a class="btn btn-o" href="https://console.suanli.cn/" target="_blank" rel="noopener">去共绩登录 / 注册</a>
+  </div>
+</div></header>
+
+<section id="reg"><div class="wrap narrow">
+  <div class="kicker">登记</div>
+  <h2>只填手机号，其余我们来</h2>
+  <p class="lead">手机号用于锁定 98 折、客户归属和售后联系。已经注册过共绩的客户也能登记，用同一个手机号即可。</p>
+  <form class="form" id="regForm">
+    <h3>客户登记</h3>
+    <p class="small">不用填订单号、不用填金额；下单后由顾问/合伙人登记业绩。</p>
+    <div class="row">
+      <div class="field"><label>手机号</label><input name="phone" maxlength="11" inputmode="numeric" placeholder="11 位手机号" required></div>
+      <div class="field"><label>称呼（选填）</label><input name="name" maxlength="20" placeholder="如 王先生 / 小林"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>微信（选填）</label><input name="wechat" maxlength="40" placeholder="方便顾问对接"></div>
+      <div class="field"><label>想了解什么（选填）</label><select name="biz_line">
+        <option value="算力">GPU 算力</option>
+        <option value="海外模型">海外模型 API</option>
+        <option value="建站服务">建站 / 开发</option>
+        <option value="OPC招商">OPC 办公 / 孵化</option>
+        <option value="公寓出租">公寓出租</option>
+        <option value="其他">其他 / 先聊聊</option>
+      </select></div>
+    </div>
+    <div class="field" id="refBox" style="display:none"><label>推荐码</label><input name="ref" readonly></div>
+    <label class="agree"><input type="checkbox" name="agreed" id="regAgree"><span>我已阅读并同意 <a href="privacy.html" target="_blank">《隐私政策》</a>，同意炽云AI使用我的手机号用于 98 折登记、客户归属、售后与对账。</span></label>
+    <button type="submit" id="regBtn">登记，锁 98 折</button>
+    <div class="err" id="regErr"></div>
+    <div class="result" id="regResult">
+      <div class="small" id="regMsg">—</div>
+      <div class="code" id="regCode">✓</div>
+      <div class="small">下一步：去共绩注册/下单，用同一个手机号。订单号不用填；如果页面要求邀请码，向顾问索取。</div>
+      <a class="btn btn-w" id="goBuy" style="margin-top:12px;height:42px;font-size:13.5px" href="https://suanli.cn" target="_blank" rel="noopener">去共绩注册 / 下单</a>
+      <a class="btn btn-o" style="margin-top:12px;height:42px;font-size:13.5px" href="https://work.weixin.qq.com/ca/cawcde90eff79aef43" target="_blank" rel="noopener">加顾问企微</a>
+    </div>
+  </form>
+  <div class="note"><p><b>为什么只要手机号？</b>98 折、客户归属、售后联系都靠它。订单、消费、发票在共绩平台完成；业绩由顾问/合伙人在后台登记，客户不需要再做任何操作。</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">三步</div>
+  <h2>你只管买，登记我们来</h2>
+  <div class="steps" style="margin-top:22px">
+    <div class="step"><h4>报手机号</h4><p>在本页登记，锁定 98 折与售后；不用注册本站。</p></div>
+    <div class="step"><h4>去共绩下单</h4><p>在共绩平台注册/登录，按需购买；用同一个手机号。</p></div>
+    <div class="step"><h4>顾问登记业绩</h4><p>订单号、金额由顾问/合伙人后台登记；你只等开通和售后。</p></div>
+    <div class="step"><h4>续费/售后</h4><p>到期前提醒、环境排错、配置调整；深圳本地可上门。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">常见问题</div>
+  <h2>客户不用做的事</h2>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>要填订单号吗？</h3><p>不用。订单号由顾问/合伙人在后台登记；你只需要在共绩正常下单。</p></div>
+    <div class="card"><h3>要注册本站吗？</h3><p>不用。本页只收手机号，不建账号；共绩那边正常注册/登录即可。</p></div>
+    <div class="card"><h3>已经注册过共绩怎么办？</h3><p>也能登记，用同一个手机号；不影响你原来的账户和订单。</p></div>
+    <div class="card"><h3>登记后一定 98 折吗？</h3><p>按当期报价口径执行；具体以报价单/合同为准，长期包、整机、批量可另议。</p></div>
+    <div class="card"><h3>会核对手机号吗？</h3><p>会。顾问/合伙人在确认业绩前，会通过电话、微信或共绩订单手机号核对，防止别人拿你的号码登记；核对记录留痕，你也可要求删除。</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="row2">
+  <span>© 2026 深圳市炽云人工智能有限公司 · 客户登记仅用于折扣、归属与售后，不改变共绩平台交易</span>
+  <span><a href="index.html">首页</a> · <a href="solutions.html">行业方案</a> · <a href="developers.html">开发者入驻</a> · <a href="recruit.html">合伙人招募</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+  const f=document.getElementById('regForm'); if(!f) return;
+  const qs=new URLSearchParams(location.search);
+  const ref=(qs.get('p')||qs.get('ref')||qs.get('code')||'').toUpperCase();
+  const refInput=f.querySelector('[name=ref]');
+  if(ref){ refInput.value=ref; document.getElementById('refBox').style.display='block'; }
+  const err=document.getElementById('regErr'), res=document.getElementById('regResult'),
+        btn=document.getElementById('regBtn'), msg=document.getElementById('regMsg'), code=document.getElementById('regCode');
+  f.addEventListener('submit', async ev=>{
+    ev.preventDefault(); err.textContent='';
+    const g=n=>f.querySelector('[name='+n+']').value.trim();
+    const body={phone:g('phone'),name:g('name'),wechat:g('wechat'),biz_line:g('biz_line'),ref:refInput.value.trim()};
+    if(!/^1\d{10}$/.test(body.phone)){err.textContent='请填正确的 11 位手机号';return}
+    if(!f.querySelector('[name=agreed]').checked){err.textContent='请先阅读并勾选同意《隐私政策》';return}
+    body.agreed=true;
+    btn.disabled=true; btn.textContent='登记中…';
+    try{
+      const r=await fetch('/api/customer/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      const j=await r.json();
+      if(!j.ok) throw new Error(j.error||'登记失败');
+      msg.textContent=j.message||'登记成功';
+      code.textContent=j.existing?'✓ 已登记':'✓ 登记成功';
+      res.style.display='block'; btn.textContent='已登记'; res.scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(e){
+      err.textContent=e.message.includes('Failed to fetch')?'网络异常，请重试':e.message;
+      btn.disabled=false; btn.textContent='登记，锁 98 折';
+    }
+  });
+})();
+</script>
+</body>
+</html>

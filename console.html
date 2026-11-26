@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- 登录 ---------- */
-.auth{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:var(--paper)}
+.auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:clamp(20px,5vh,64px) 18px;background:var(--paper)}
 .auth-card{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:38px 32px 28px;position:relative}
 .auth-card::before{content:"";position:absolute;left:-1px;top:-1px;width:46px;height:3px;background:var(--accent)}
 .brand-mark{width:52px;height:52px;border-radius:4px;object-fit:contain;background:var(--paper2);border:1px solid var(--line);padding:5px}
@@ -63,7 +63,7 @@ a{color:inherit;text-decoration:none}
 .field input,.field select{height:44px}
 .field textarea{min-height:100px;line-height:1.7;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.btn{height:40px;border:0;background:var(--ink);color:var(--paper);border-radius:999px;padding:0 22px;font-size:13px;font-weight:500;letter-spacing:.02em;transition:all .25s;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.14),0 8px 24px -12px rgba(91,140,255,.45)}
+.btn{height:40px;border:0;background:var(--ink);color:var(--paper);border-radius:999px;padding:0 22px;font-size:13px;font-weight:500;letter-spacing:.02em;transition:box-shadow .25s,background .25s,color .25s,border-color .25s,transform .2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.14),0 8px 24px -12px rgba(91,140,255,.45)}
 .btn:hover{box-shadow:0 0 0 5px rgba(91,140,255,.14),0 10px 28px -10px rgba(91,140,255,.5);transform:translateY(-1px)}
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink2);box-shadow:none}
@@ -79,33 +79,42 @@ a{color:inherit;text-decoration:none}
 #auth{background:#05070d;color:#f4f6fb;overflow:hidden;position:relative}
 #auth::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
 #auth::after{content:"";position:absolute;inset:0;background:radial-gradient(640px 320px at 50% -5%,rgba(91,140,255,.16),transparent 70%),radial-gradient(520px 260px at 50% 110%,rgba(91,140,255,.1),transparent 70%);pointer-events:none}
-.a-wrap{position:relative;z-index:1;width:100%;max-width:432px;text-align:center;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.a-wrap{position:relative;z-index:1;width:100%;max-width:440px;text-align:center;animation:authIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
 #auth .brand-mark{display:block;width:46px;height:46px;margin:0 auto 20px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .a-h1{font-size:clamp(27px,5vw,36px);font-weight:800;line-height:1.28;margin:0 0 10px;letter-spacing:.01em}
 .a-gold{display:inline-block;background:linear-gradient(180deg,#a8c4ff 0%,#7aa2ff 38%,#5b8cff 72%,#38d6f5 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:blurIn .7s cubic-bezier(.2,.7,.2,1) .18s both}
 .a-sub{color:#8a93a8;font-size:13.5px;line-height:1.9;margin:0}
-.a-card{margin-top:28px;text-align:left;border:1px solid rgba(91,140,255,.3);border-radius:16px;padding:28px 26px 22px;background:linear-gradient(180deg,rgba(91,140,255,.07),rgba(255,255,255,.012))}
-#auth .switch{display:flex;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:22px;gap:24px;justify-content:center}
-#auth .switch button{border:0;background:none;padding:0 2px 10px;color:#8a93a8;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s}
-#auth .switch button.on{color:#f4f6fb;border-bottom-color:#5b8cff}
-#auth .field label{color:#8a93a8}
-#auth .field input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#f4f6fb;border-radius:10px;height:46px}
+.a-card{margin-top:26px;text-align:left;border:1px solid rgba(122,152,222,.2);border-radius:20px;padding:24px 24px 20px;background:linear-gradient(180deg,rgba(23,30,52,.94),rgba(10,14,24,.96));box-shadow:0 40px 90px -55px rgba(0,0,0,.95),0 2px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden}
+.a-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(122,162,255,.6),transparent);pointer-events:none}
+#auth .switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:20px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+#auth .switch button{border:0;background:none;padding:9px 0;border-radius:9px;color:#8a93a8;font-size:13px;letter-spacing:.02em;cursor:pointer;transition:color .2s,background .25s,box-shadow .25s}
+#auth .switch button:hover{color:#c8d3e8}
+#auth .switch button.on{color:#eef3ff;background:rgba(91,140,255,.18);box-shadow:inset 0 0 0 1px rgba(91,140,255,.4)}
+#auth .field{margin-bottom:14px}
+#auth .field label{color:#8b95ac;font-size:11.5px;letter-spacing:.06em;margin-bottom:7px}
+#auth .field input{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);color:#f4f6fb;border-radius:12px;height:48px;padding:0 14px;transition:border-color .2s,box-shadow .2s,background .2s}
+#auth .field input:hover{border-color:rgba(255,255,255,.18)}
 #auth .field input::placeholder{color:#5c6478}
-#auth .field input:focus{border-color:rgba(91,140,255,.65);box-shadow:0 0 0 3px rgba(91,140,255,.14)}
+#auth .field input:focus{border-color:rgba(91,140,255,.7);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(91,140,255,.13)}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-right:48px !important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;color:#5c6478;border-radius:8px;transition:color .2s,background .2s}
 .pw-eye:hover{color:#7aa2ff;background:rgba(255,255,255,.05)}
 .pw-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#auth .btn.full{background:linear-gradient(180deg,#fff,#dfe6f5);color:#05070d;border:0;border-radius:99px;height:48px;font-size:14.5px;font-weight:600;margin-top:10px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 10px 30px -10px rgba(140,170,255,.55)}
-#auth .btn.full:hover{filter:none;box-shadow:0 0 0 6px rgba(255,255,255,.09),0 14px 36px -10px rgba(140,170,255,.7);transform:translateY(-1px)}
-#auth .auth-msg{color:#e06c6c}
+#auth .btn.full{background:linear-gradient(180deg,#fff,#dbe3f4);color:#05070d;border:0;border-radius:12px;height:50px;font-size:14.5px;font-weight:600;letter-spacing:.02em;margin-top:8px;box-shadow:0 14px 34px -18px rgba(140,170,255,.85),inset 0 -1px 0 rgba(0,0,0,.12);transition:transform .18s,box-shadow .25s,filter .2s}
+#auth .btn.full:hover{transform:translateY(-1px);box-shadow:0 18px 42px -18px rgba(140,170,255,1),0 0 0 6px rgba(255,255,255,.06)}
+#auth .btn.full:active{transform:translateY(0) scale(.995)}
+#auth .btn.full:disabled{opacity:.7;cursor:default;transform:none;box-shadow:none}
+#auth .auth-msg{display:none;min-height:0;margin-top:12px;padding:9px 12px;border-radius:10px;font-size:12.5px;line-height:1.6;color:#ff9a9a;background:rgba(224,108,108,.1);border:1px solid rgba(224,108,108,.28)}
+#auth .auth-msg:not(:empty){display:block;animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
 .a-note{color:#8a93a8;font-size:11.5px;line-height:2;margin-top:24px}
 .a-note a{color:#7aa2ff;border-bottom:1px dashed rgba(91,140,255,.5)}
 @media(max-width:480px){.a-card{padding:22px 18px 18px}}
 
 /* ---------- 框架 ---------- */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:62px;padding:0 26px;background:var(--paper);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:62px;padding:0 26px;background:var(--paper);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px}
 .brand img{width:34px;height:34px;border-radius:3px;object-fit:contain;background:var(--card);border:1px solid var(--line);padding:3px}
 .brand b{display:block;font-family:var(--serif);font-size:15px;font-weight:500;line-height:1.25}
@@ -119,7 +128,7 @@ a{color:inherit;text-decoration:none}
 .badge{position:absolute;right:2px;top:2px;min-width:16px;height:16px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 4px;border:2px solid var(--paper)}
 .who{font-size:12px;color:var(--muted);padding:0 6px;border-left:1px solid var(--line);margin-left:2px}
 .who b{color:var(--ink);font-weight:500}
-.layout{display:grid;grid-template-columns:216px 1fr;max-width:1320px;margin:0 auto;height:calc(100vh - 62px)}
+.layout{display:grid;grid-template-columns:216px 1fr;max-width:1320px;margin:0 auto;height:calc(100vh - 62px);height:calc(100dvh - 62px)}
 .side{border-right:1px solid var(--line);padding:24px 14px;height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;overscroll-behavior:contain}
 .side::-webkit-scrollbar{width:6px}
 .side::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
@@ -133,7 +142,7 @@ a{color:inherit;text-decoration:none}
 .nav-item .ni{opacity:.7;display:grid;place-items:center}
 .nav-item.on .ni{opacity:1}
 .nav-item .cnt{margin-left:auto;font-size:10.5px;color:var(--muted)}
-.main{padding:30px 34px 90px;min-width:0;height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.main{padding:30px 34px 90px;min-width:0;height:100%;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;overscroll-behavior:contain}
 .tabbar{display:none}
 
 /* ---------- 通用 ---------- */
@@ -221,6 +230,10 @@ a{color:inherit;text-decoration:none}
 .tno-inline{font-family:var(--mono,var(--serif));font-size:11px;letter-spacing:.05em;color:var(--muted);margin-left:6px}
 .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:12.5px;color:var(--ink2);margin-top:8px}
 .kv .k{color:var(--muted)}
+.calc-row{display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:12px}
+.calc-row .field{margin-bottom:0}
+.lead-note{font-size:12.5px;line-height:1.9;color:var(--ink2);border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:-6px 0 18px;opacity:.9}
+@media(max-width:640px){.calc-row{grid-template-columns:1fr 1fr}}
 
 /* 弹层 */
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px}
@@ -258,7 +271,7 @@ a{color:inherit;text-decoration:none}
   .layout{grid-template-columns:1fr;height:auto}
   .side{display:none}
   .main{padding:22px 16px 104px;height:auto;overflow:visible}
-  .tabbar{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+  .tabbar{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
   .tabbar::-webkit-scrollbar{display:none}
   .tabbar button{flex:1 0 auto;min-width:56px;border:0;background:none;color:var(--muted);font-size:10px;padding:6px 2px;display:flex;flex-direction:column;gap:3px;align-items:center;position:relative}
   .tabbar button.on{color:var(--accent)}
@@ -276,6 +289,10 @@ a{color:inherit;text-decoration:none}
   .g4{grid-template-columns:repeat(2,1fr)}
   .stat .num{font-size:29px}
 }
+/* ---------- 页面切换过渡 ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pane-in{animation:paneIn .22s cubic-bezier(.2,.7,.2,1) both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -293,18 +310,23 @@ a{color:inherit;text-decoration:none}
         <button id="swReg" type="button">邀请码注册</button>
       </div>
       <form id="loginForm">
-        <div class="field"><label>账号</label><input name="username" autocomplete="username" placeholder="员工账号，如 cy001"></div>
+        <div class="field"><label>账号 / 手机号</label><input name="username" autocomplete="username" placeholder="员工账号 cy001，或注册手机号"></div>
         <div class="field"><label>密码</label><input name="password" type="password" autocomplete="current-password" placeholder="登录密码"></div>
         <button class="btn full" type="submit">进入工作台</button>
       </form>
       <form id="regForm" class="hide">
-        <div class="field"><label>邀请码</label><input name="code" placeholder="向你的合伙人 / 管理员索取"></div>
+        <div class="field"><label>邀请码</label><input name="code" placeholder="招募页申请后自动生成，或向合伙人索取"></div>
         <div class="field"><label>姓名</label><input name="name" placeholder="真实姓名"></div>
         <div class="field"><label>手机</label><input name="phone" placeholder="用于佣金核算与客户归属校验"></div>
         <div class="field"><label>设置密码</label><input name="password" type="password" placeholder="至少 6 位"></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--mut);line-height:1.7;margin:6px 0 12px">
+          <input type="checkbox" name="agreed" style="width:16px;height:16px;margin-top:2px;flex:0 0 16px">
+          <span>我已阅读并同意 <a href="/rules.html" target="_blank" style="color:var(--accent,#5b8cff);text-decoration:underline">《线上合伙人规则》</a>、<a href="/privacy.html" target="_blank" style="color:var(--accent,#5b8cff);text-decoration:underline">《隐私政策》</a> 与《线上合伙人合作协议》，理解佣金为税前、带教奖由公司承担、仅新人首单、不扣下级、不收入门费。</span>
+        </label>
         <button class="btn full" type="submit">注册并进入</button>
       </form>
       <div class="auth-msg" id="authMsg"></div>
+      <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--mut,#8a93a8)">忘记密码？<a href="https://work.weixin.qq.com/ca/cawcde90eff79aef43" target="_blank" rel="noopener" style="color:var(--accent,#5b8cff);text-decoration:underline">联系管理员重置</a></div>
     </div>
     <p class="a-note">你是客户想买算力？<a href="https://console.suanli.cn/" target="_blank" rel="noopener">前往共绩算力平台登录 / 注册 →</a><br>账号由系统自动生成（cy001、cy002…）· 手机浏览器可「添加到主屏幕」当 App 用</p>
   </div>
@@ -435,6 +457,7 @@ const TABS=[
  {k:'docs',t:'知识资料',i:'book'},
  {k:'accounts',t:'运营账号',i:'tag',admin:true},
  {k:'customers',t:'客户档案',i:'briefcase'},
+ {k:'products',t:'成品合作',i:'briefcase',g:'增长',admin:true},
  {k:'sales',t:'推广团队',i:'users',g:'增长'},
  {k:'todos',t:'我的待办',i:'check'},
  {k:'files',t:'共享资料',i:'folder'},
@@ -467,19 +490,31 @@ function countUp(el,to){
   requestAnimationFrame(step);
 }
 function bindEffects(root){
+  // 卡片微光：用 rAF 合并 mousemove，避免每帧重绘
   root.querySelectorAll('.spot').forEach(c=>{
+    let raf=0,px=0,py=0;
     c.addEventListener('mousemove',e=>{
       const r=c.getBoundingClientRect();
-      c.style.setProperty('--mx',(e.clientX-r.left)+'px');
-      c.style.setProperty('--my',(e.clientY-r.top)+'px');
-    });
+      px=e.clientX-r.left;py=e.clientY-r.top;
+      if(raf) return;
+      raf=requestAnimationFrame(()=>{
+        raf=0;
+        c.style.setProperty('--mx',px+'px');
+        c.style.setProperty('--my',py+'px');
+      });
+    },{passive:true});
+    c.addEventListener('mouseleave',()=>{if(raf){cancelAnimationFrame(raf);raf=0}});
   });
+  // 按钮轻微跟随鼠标：同样按帧合并，配合 CSS 的 transform 过渡就不会抖
   root.querySelectorAll('.btn').forEach(b=>{
+    let raf=0,tx='';
     b.addEventListener('mousemove',e=>{
+      if(raf) return;
       const r=b.getBoundingClientRect();
-      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.08)+'px,'+((e.clientY-r.top-r.height/2)*.12)+'px)';
-    });
-    b.addEventListener('mouseleave',()=>b.style.transform='');
+      tx='translate('+((e.clientX-r.left-r.width/2)*.06).toFixed(2)+'px,'+((e.clientY-r.top-r.height/2)*.1).toFixed(2)+'px)';
+      raf=requestAnimationFrame(()=>{raf=0;b.style.transform=tx});
+    },{passive:true});
+    b.addEventListener('mouseleave',()=>{if(raf){cancelAnimationFrame(raf);raf=0}b.style.transform=''});
   });
 }
 
@@ -489,6 +524,14 @@ function showApp(){$('#boot').classList.add('hide');$('#auth').classList.add('hi
 function formObj(f){const o={};new FormData(f).forEach((v,k)=>o[k]=String(v).trim());return o;}
 $('#swLogin').onclick=()=>{$('#loginForm').classList.remove('hide');$('#regForm').classList.add('hide');$('#swLogin').classList.add('on');$('#swReg').classList.remove('on');$('#authMsg').textContent=''};
 $('#swReg').onclick=()=>{$('#loginForm').classList.add('hide');$('#regForm').classList.remove('hide');$('#swReg').classList.add('on');$('#swLogin').classList.remove('on');$('#authMsg').textContent=''};
+// 从招募页拿码过来的：自动切到注册页并带出邀请码
+(function(){
+  const qc=new URLSearchParams(location.search).get('code');
+  if(!qc) return;
+  $('#swReg').click();
+  const f=$('#regForm').querySelector('[name=code]');
+  if(f && !f.value) f.value=qc.trim().toUpperCase();
+})();
 /* 密码可见切换（眼睛） */
 document.querySelectorAll('#auth .field').forEach(f=>{
   const inp=f.querySelector('input[type="password"]');if(!inp)return;
@@ -500,14 +543,23 @@ document.querySelectorAll('#auth .field').forEach(f=>{
   b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.querySelector('.slash').style.display=show?'':'none'};
 });
 $('#loginForm').onsubmit=async e=>{
-  e.preventDefault();$('#authMsg').textContent='';
+  e.preventDefault();
+  const msg=$('#authMsg'),btn=e.target.querySelector('button[type=submit]');
+  msg.textContent='';
+  const label=btn.textContent;
+  btn.disabled=true;btn.textContent='正在登录…';
   try{const d=await api('login',{method:'POST',body:formObj(e.target)});S.user=d.user;startApp()}
-  catch(err){$('#authMsg').textContent=err.message}
+  catch(err){btn.disabled=false;btn.textContent=label;msg.textContent=err.message}
 };
 $('#regForm').onsubmit=async e=>{
   e.preventDefault();$('#authMsg').textContent='';
+  const body=formObj(e.target);
+  body.agreed=!!e.target.querySelector('[name=agreed]').checked;
+  if(!body.agreed){$('#authMsg').textContent='请先阅读并勾选同意《线上合伙人规则》与合作协议';return}
+  const btn=e.target.querySelector('button[type=submit]'),label=btn.textContent;
+  btn.disabled=true;btn.textContent='正在开通…';
   try{
-    const d=await api('register',{method:'POST',body:formObj(e.target)});
+    const d=await api('register',{method:'POST',body});
     S.user=d.user;startApp();
     openSheet('<h3>开通成功</h3><div class="card" style="line-height:2.2">你的账号：<b style="letter-spacing:.08em">'+esc(d.username)+'</b><br>密码：你刚设置的密码</div>'+
       '<p class="small-note" style="margin-top:10px">请记下账号，下次用它登录；忘记密码可找管理员重置。</p>'+
@@ -516,7 +568,7 @@ $('#regForm').onsubmit=async e=>{
         sh.querySelector('[data-close]').onclick=closeSheet;
         sh.querySelector('#r_cp').onclick=()=>{navigator.clipboard.writeText(d.username);sh.querySelector('#r_cp').textContent='已复制'};
       });
-  }catch(err){$('#authMsg').textContent=err.message}
+  }catch(err){btn.disabled=false;btn.textContent=label;$('#authMsg').textContent=err.message}
 };
 $('#logoutBtn').onclick=async()=>{
   try{await api('logout',{method:'POST'})}catch(e){}
@@ -526,10 +578,16 @@ $('#noticeBtn').onclick=()=>go('notifications');
 
 /* ---------- 启动 ---------- */
 async function boot(){
+  // 从官网入口进来一律先显示登录页（?login=1），避免已登录的公共设备点开就直接进后台；
+  // 带邀请码来的（?code=）同样停在注册页，不能吞掉邀请码。
+  const p=new URLSearchParams(location.search);
+  if(p.get('login')==='1' || p.get('code')){ showAuth(); return; }
   try{const d=await api('me');S.user=d.user;startApp()}
   catch(e){showAuth()}
 }
 function startApp(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('login')||p.get('code')) history.replaceState(null,'','/console?tab=home');
   showApp();
   renderThemeBtn();
   $('#who').innerHTML='<b>'+esc(S.user.name)+'</b>'+(S.user.team_no?'<span class="tno-inline">No.'+esc(S.user.team_no)+'</span>':'');
@@ -569,15 +627,39 @@ function renderNav(){
 }
 function go(tab){
   S.tab=tab;
+  S.paneFade=true;
   renderNav();
-  $('#main').innerHTML='<div class="boot" style="height:36vh">加载中…</div>';
-  const map={home:viewHome,platforms:viewPlatforms,messages:viewMessages,approvals:viewApprovals,notifications:viewNotifications,logs:viewLogs,docs:viewDocs,accounts:viewAccounts,customers:viewCustomers,sales:viewSales,todos:viewTodos,files:viewFiles,news:viewNews,members:viewMembers,invites:viewInvites,settings:viewSettings};
+  const main=$('#main');
+  main.innerHTML='<div class="boot" style="height:36vh">加载中…</div>';
+  main.scrollTop=0;
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  const map={home:viewHome,platforms:viewPlatforms,messages:viewMessages,approvals:viewApprovals,notifications:viewNotifications,logs:viewLogs,docs:viewDocs,accounts:viewAccounts,customers:viewCustomers,products:viewProducts,sales:viewSales,todos:viewTodos,files:viewFiles,news:viewNews,members:viewMembers,invites:viewInvites,settings:viewSettings};
   (map[tab]||viewHome)();
-  window.scrollTo({top:0});
   history.replaceState(null,'','/console?tab='+tab);
 }
+const HINTS={
+ home:'这页回答：今天我要做什么。看本月业绩、待办、公告和团队动向，一眼知道优先级。',
+ platforms:'这页回答：干活要用的入口在哪。官网、价格页、答疑、共绩控制台、企微等一键直达；打不开的标注「新窗口」。',
+ messages:'这页回答：同事找我什么事。仅内部使用，合伙人不进入此页。',
+ approvals:'这页回答：有哪些事等我拍板。报价、折扣、报备等申请在这里同意或驳回，并留痕。',
+ notifications:'这页回答：有什么在等我处理。系统提醒、邀请、审批结果集中在此，未读有红点。',
+ logs:'这页回答：每天干了什么、明天干什么。工作日志按日归档，可补录、可评论。',
+ docs:'这页回答：资料在哪、能不能给合伙人看。带「内部」徽标的仅管理员可见；管理员可切换公开范围。',
+ accounts:'这页回答：公司有哪些平台账号、谁在运营。社媒/招聘/电商账号台账，仅管理员维护。',
+ customers:'这页回答：我的客户跟到哪一步了。列表全员可见，联系方式仅负责人与老板可见；报备即锁定归属。',
+ products:'这页回答：哪些成品在帮我们引流、从我们这过去多少点击/成交。申请审核、专属码、回传密钥与结算统计都在这里。',
+ sales:'这页回答：团队谁在出单、佣金怎么算。概览/成员/佣金三块；佣金先按报备预估，结算单下来再核账。',
+ todos:'这页回答：我欠自己哪些事没做。按优先级和到期日排，做完打勾。',
+ files:'这页回答：共享文件在哪。上传/下载/外链集中管理，可标记仅内部或公开给合伙人。',
+ news:'这页回答：公司最近通知了什么。公告置顶优先，可回看历史。',
+ members:'这页回答：团队有谁、权限是什么。开通账号、重置密码、调整角色与分成，仅管理员。',
+ invites:'这页回答：怎么带人、带人能挣多少。生成子码、复制文案、生成海报，并用下方测算器算清收益。',
+ settings:'这页回答：工作台怎么配。工作台名称、通知 webhook、平台入口配置；敏感项仅管理员可改。'
+};
 function head(title,sub,actions){
-  return '<div class="hd"><div class="ht"><div class="eyebrow">'+esc(sub||'Workspace')+'</div><h2>'+esc(title)+'</h2></div><div class="sp">'+(actions||'')+'</div></div>';
+  const hint=HINTS[(S&&S.tab)||'']||'';
+  return '<div class="hd"><div class="ht"><div class="eyebrow">'+esc(sub||'Workspace')+'</div><h2>'+esc(title)+'</h2></div><div class="sp">'+(actions||'')+'</div></div>'+
+    (hint?'<div class="lead-note">'+esc(hint)+'</div>':'');
 }
 function errBox(e){return '<div class="empty">'+esc(e.message||'加载失败')+'</div>'}
 
@@ -596,7 +678,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- 首页 ---------- */
 async function viewHome(){
   try{
-    const [st,ov]=await Promise.all([api('stats'),api('overview')]);
+    const admin=S.user.role==='admin';
+    const [st,ov,db]=await Promise.all([
+      api('stats'),
+      api('overview'),
+      admin?api('dashboard').catch(()=>({partners:{},customers:{},finance:{}})):Promise.resolve(null)
+    ]);
     const s=st.stats;
     const todoHtml=ov.todos&&ov.todos.length?ov.todos.map(t=>
       '<div class="chk" data-todo="'+t.id+'" style="margin-bottom:8px"><input type="checkbox" data-todo="'+t.id+'"><div><div class="t">'+esc(t.title)+'</div>'+
@@ -613,7 +700,6 @@ async function viewHome(){
       '<div class="small-note">还没有人写日志。</div>';
     const hour=new Date().getHours();
     const greet=hour<6?'夜深了':hour<11?'早上好':hour<14?'中午好':hour<18?'下午好':'晚上好';
-    const admin=S.user.role==='admin';
     const statCards=admin?
       '<div class="card stat spot rise"><div class="num" data-count="'+s.members+'">0</div><div class="lb">团队成员</div><div class="sub">当前在职账号</div><div class="bar"></div></div>'+
       '<div class="card stat spot rise" style="animation-delay:.06s"><div class="num" data-count="'+s.logsToday+'">0</div><div class="lb">今日日志</div><div class="sub">已提交</div><div class="bar"></div></div>'+
@@ -631,9 +717,25 @@ async function viewHome(){
       '<button class="btn sm ghost" data-act="new-customer">'+ico('briefcase',14)+'报备客户</button>'+
       '<button class="btn sm ghost" data-act="new-invite">'+ico('key',14)+'生成邀请码</button>'+
       '<button class="btn sm ghost" data-act="new-todo">'+ico('check',14)+'添加待办</button>';
+    const d=db||{};
+    const ds=(label,val,sub)=>'<div class="card" style="padding:14px"><div style="font-size:22px;font-weight:700">'+(typeof val==='string'?val:Number(val||0).toLocaleString())+'</div><div class="small-note">'+label+'</div>'+(sub?'<div class="meta" style="margin-top:4px">'+sub+'</div>':'')+'</div>';
+    const dashCard=admin&&db?'<div class="card spot" style="margin-bottom:20px"><div class="section-title">运营看板 · '+esc(db.month||'')+' <span style="float:right"><button class="btn sm ghost" id="dashRefresh" style="height:24px;padding:0 8px">刷新</button></span></div>'+
+      '<div class="grid g4" style="gap:10px">'+
+      ds('合伙人总数',d.partners&&d.partners.total,'本月新增 '+((d.partners&&d.partners.new)||0))+
+      ds('开发者总数',d.developers&&d.developers.total,'本月新增 '+((d.developers&&d.developers.new)||0))+
+      ds('首单合伙人',d.partners&&d.partners.first_order,'转化 '+((d.partners&&d.partners.conversion)||0)+'%')+
+      ds('活跃合伙人',d.partners&&d.partners.active,'本月有佣金')+
+      ds('本月申请',d.partners&&d.partners.month_apps,'待审核/待跟进')+
+      ds('客户总数',d.customers&&d.customers.total,'本月新增 '+((d.customers&&d.customers.new)||0))+
+      ds('待核订单',d.customers&&d.customers.pending_orders,'需管理员确认')+
+      ds('已确认金额','¥'+Number((d.customers&&d.customers.confirmed_amount)||0).toLocaleString(),'确认订单 '+((d.customers&&d.customers.confirmed_orders)||0))+
+      ds('佣金待结算','¥'+Number((d.finance&&d.finance.pending_amount)||0).toLocaleString(),'可发 ¥'+Number((d.finance&&d.finance.pending_payable)||0).toLocaleString())+
+      '</div>'+
+      '<div class="small-note" style="margin-top:10px">数据来自工作台报备/绑定/结算，不是上游实时消费；台账差异：'+(d.finance&&d.finance.ledger?('¥'+Number(d.finance.ledger.difference||0).toLocaleString()):'暂无')+'。最近更新：'+new Date().toLocaleTimeString()+'</div></div>':'';
     $('#main').innerHTML=
       head(greet+'，'+S.user.name,'Today · '+s.today,admin?'<button class="btn sm" data-act="new-log">'+ico('plus',15)+'写今日日志</button>':'<button class="btn sm" data-act="new-customer">'+ico('plus',15)+'报备客户</button>')+
       '<div class="grid g4" style="margin-bottom:20px">'+statCards+'</div>'+
+      (admin?dashCard:'')+
       '<div class="grid g2">'+
       '<div class="card spot rise"><div class="section-title">我的待办 <span style="float:right"><button class="btn sm ghost" data-act="new-todo" style="height:24px;padding:0 8px">添加</button></span></div>'+todoHtml+'</div>'+
       '<div class="card spot rise" style="animation-delay:.08s"><div class="section-title">公司公告 <span style="float:right">'+(admin?'<button class="btn sm ghost" data-act="go-news" style="height:24px;padding:0 8px">全部</button>':'')+'</span></div>'+newsHtml+'</div>'+
@@ -644,6 +746,7 @@ async function viewHome(){
       '</div>';
     $('#main').querySelectorAll('[data-count]').forEach(el=>countUp(el,Number(el.dataset.count)));
     $('#main').querySelectorAll('input[data-todo]').forEach(el=>el.onchange=async()=>{await api('todos/'+el.dataset.todo,{method:'PUT',body:{done:1}});go('home')});
+    const dr=$('#dashRefresh'); if(dr) dr.onclick=()=>viewHome();
     bindEffects($('#main'));bindMain();
   }catch(e){$('#main').innerHTML=errBox(e)}
 }
@@ -889,10 +992,10 @@ async function viewDocs(cat,q){
       '<div class="card" style="margin-bottom:14px"><div class="section-title">新人常见问题（先查这里，省算力）</div>'+
       '<div class="grid" style="gap:6px">'+
       [['怎么留客户手机号？','话术：报个手机号登记，全程享98折。客户为折扣自然给真号，这就是归属凭证。'],
-       ['客户算谁的？','以首次报备为准，90天保护期内续费佣金都是报备人的。'],
-       ['佣金怎么算？','按客户实付金额：算力首月3%、续费1.5%（客户月花2000，你首月拿60、之后每月拿30）；海外模型3%/2%、训力券3%/2%、建站10%/5%。各业务线费率在「推广团队→佣金→佣金规则」。'],
+       ['客户算谁的？','以首次报备为准，30天保护期内续费佣金都是报备人的。'],
+       ['佣金怎么算？','按客户实付金额：算力首月5%、续费2.5%（客户月花2000，你首月拿100、之后每月拿50）；海外模型旗舰5%/2.5%、走量3%/1.5%；训力券5%/2.5%；建站10%/5%、OPC8%/6%、公寓20%/10%（后三条需认证）。各业务线费率在「推广团队→佣金→佣金规则」。'],
        ['报备了怎么拿钱？','客户成交后管理员月底按报备流水生成预估佣金；共绩结算单下来后按实际流水核账、多退少补，次月底前打款，工作台可查每笔状态。'],
-       ['想带人怎么办？','在「邀请码」页生成自己的子码发给对方，对方注册自动挂你名下，达标后（下级≥2人、月流水≥5000）你从下级佣金里划25%当津贴。'],
+       ['想带人怎么办？','在「邀请码」页生成自己的子码发给对方，对方注册自动挂你名下。你带的新人出首单，公司另发他首单佣金的25%，单笔最高100元，一次性；续费不抽，下级拿满。'],
        ['要交钱升级吗？','不交。拉来自己的团队自动就是合伙人，公司不发工资也不收费。'],
        ['报单在哪报？','本页客户档案：新增客户→填手机号和金额→阶段改成已成交，页面当场显示佣金。'],
        ['还有问题？','微信群里问，负责人会把答案补充到这里——问过的问题不再重复答。']
@@ -977,14 +1080,19 @@ async function viewSales(scope){
   scope=scope||salesScope; salesScope=scope;
   try{
     const admin=S.user.role==='admin';
-    const [ag,com,rules]=await Promise.all([
+    const [ag,com,rules,ev,ledgerRes]=await Promise.all([
       api('agents'),
       api('commission'),
-      api('commission/rules').catch(()=>({items:[]}))
+      api('commission/rules').catch(()=>({items:[]})),
+      api('events?limit=20').catch(()=>({items:[]})),
+      api('commission/ledger').catch(()=>({items:[]}))
     ]);
-    const agents=ag.items||[], items=com.items||[], totals=com.totals||[];
+    const agents=ag.items||[], items=com.items||[], totals=com.totals||[], events=ev.items||[], ledgers=ledgerRes.items||[];
     const view=com.view;
     const roleName=r=>r==='leader'?'合伙人':r==='agent'?'推广员':'员工';
+    const ptypeName=t=>t==='industry'?'L2 行业':t==='resource'?'L3 资源':t==='developer'?'开发者':t==='staff'?'员工':'L1 流量';
+    const certText=s=>{const a=String(s||'').split(',').filter(Boolean);return a.length?a.join(' / '):'未认证'};
+    const evName={lead_created:'客户报备',stage_changed:'阶段变更',deal_closed:'成交确认',order_bound:'订单绑定',order_confirmed:'订单确认',order_rejected:'订单驳回',commission_generated:'佣金预估',commission_confirmed:'佣金确认',commission_paid:'佣金发放'};
 
     let body='';
     if(scope==='overview'){
@@ -1001,14 +1109,18 @@ async function viewSales(scope){
         '<div class="card"><div class="section-title">佣金排行</div>'+
         (totals.length?totals.map((t,i)=>'<div class="rank"><span class="no">'+(i+1)+'</span><span class="nm">'+esc(t.agent_name)+(t.team_no?'<span class="tno-inline">No.'+esc(t.team_no)+'</span>':'')+'</span>'+
           '<span class="meta">流水 ¥'+Math.round(Number(t.gross||0)).toLocaleString()+'</span><span class="amt">¥'+Math.round(Number(t.total||0)).toLocaleString()+'</span></div>').join(''):
-          '<div class="empty">还没有佣金记录。成交客户后，管理员在这儿生成月度佣金。</div>')+'</div>';
+          '<div class="empty">还没有佣金记录。成交客户后，管理员在这儿生成月度佣金。</div>')+'</div>'+
+        '<div class="card" style="margin-top:14px"><div class="section-title">最近业绩动态</div>'+
+        (events.length?events.slice(0,12).map(e=>'<div class="rank"><span class="nm">'+esc(e.customer_name||'客户')+' <span class="meta">'+esc(e.agent_name||'')+'</span></span><span class="meta">'+esc(evName[e.type]||e.type)+(e.amount?' · ¥'+Number(e.amount).toLocaleString():'')+'</span><span class="amt">'+esc(e.status||'')+'</span></div>').join(''):'<div class="empty">还没有动态。报备 / 成交 / 绑定订单后会自动出现在这里。</div>')+'</div>';
     } else if(scope==='agents'){
       body='<div class="grid g3">'+agents.map(a=>
         '<div class="card spot agent-card">'+(a.team_no?'<span class="tno">No.'+esc(a.team_no)+'</span>':'')+'<span class="pill '+(a.role_type==='leader'?'a':'')+' role">'+roleName(a.role_type)+'</span>'+
         '<div class="row"><span class="avatar">'+esc(initials(a.name))+'</span><div><div class="nm" style="font-size:14px">'+esc(a.name)+'</div>'+
         '<div class="meta">'+esc(a.title||a.username)+(a.parent_name?' · 上级 '+esc(a.parent_name):'')+'</div></div></div>'+
         '<div class="kv"><span class="k">渠道码</span><span>'+esc(a.channel_code||'—')+'</span>'+
-        '<span class="k">分成</span><span>'+Math.round(Number(a.commission_rate||0)*100)+'%</span>'+
+        '<span class="k">类型</span><span>'+ptypeName(a.partner_type)+'</span>'+
+        '<span class="k">认证</span><span>'+certText(a.certified_lines)+'</span>'+
+        '<span class="k">协议</span><span>'+(a.agreement_at?'已签 '+(a.agreement_version||'')+(a.agreement_pdf_url?' · <a href="'+esc(a.agreement_pdf_url)+'" target="_blank" style="color:var(--accent)">归档</a>':''):'未签')+'</span>'+
         '<span class="k">报备/成交</span><span>'+a.customer_count+' / '+a.closed_count+'</span></div>'+
         (admin?'<div class="acts"><button class="btn sm ghost" data-act="agent-edit" data-id="'+a.id+'">设置角色</button>'+
           '<button class="btn sm ghost" data-act="agent-handover" data-id="'+a.id+'" data-name="'+esc(a.name)+'">客户交接</button>'+
@@ -1016,20 +1128,25 @@ async function viewSales(scope){
         '</div>').join('')+'</div>';
     } else if(scope==='commission'){
       body=(admin?'<div class="acts" style="margin-bottom:14px"><button class="btn sm" data-act="comm-gen">'+ico('plus',14)+'生成月度佣金（预估）</button>'+
+        '<button class="btn sm ghost" data-act="comm-import">'+ico('download',14)+'结算单导入</button>'+
+        '<button class="btn sm ghost" data-act="comm-allocate">'+ico('gear',14)+'按总额分配</button>'+
         '<button class="btn sm ghost" data-act="comm-reconcile">'+ico('gear',14)+'结算单核账</button>'+
         '<button class="btn sm ghost" data-act="comm-rules">'+ico('gear',14)+'佣金规则</button>'+
-        (items.some(x=>x.status==='待结算')?'<button class="btn sm ghost" data-act="comm-settle">批量结算</button>':'')+'</div>':'')+
+        (items.some(x=>x.status==='待结算')?'<button class="btn sm ghost" data-act="comm-payout-export">'+ico('download',14)+'打款批次 CSV</button><button class="btn sm ghost" data-act="comm-settle">批量结算</button>':'')+'</div>':'')+
         (items.length?'<div class="card">'+items.map(c=>
           '<div class="rank"><span class="nm">'+esc(c.agent_name)+' <span class="meta">'+esc(c.biz_line)+' · '+esc(c.month)+'</span></span>'+
-          '<span class="meta">流水 ¥'+Math.round(Number(c.gross||0)).toLocaleString()+' × '+Math.round(Number(c.rate||0)*100)+'%</span>'+
+          '<span class="meta">'+(c.biz_line==='带教奖'?'公司承担 · 新人首单，一次性':'流水 ¥'+Math.round(Number(c.gross||0)).toLocaleString()+' × '+Math.round(Number(c.rate||0)*100)+'%')+'</span>'+
           '<span class="amt">¥'+Math.round(Number(c.amount||0)).toLocaleString()+'</span>'+
+          (c.status==='已结算'?'<span class="meta">税 ¥'+Math.round(Number(c.tax_amount||0)).toLocaleString()+' · 实发 ¥'+Math.round(Number(c.net_amount||0)).toLocaleString()+'</span>':'')+
           '<span class="pill '+(c.status==='已结算'?'g':'w')+'">'+esc(c.status)+'</span></div>').join('')+'</div>':
-          '<div class="empty">暂无佣金记录。管理员点「生成月度佣金」自动按规则计算。</div>');
+          '<div class="empty">暂无佣金记录。管理员点「生成月度佣金」自动按规则计算。</div>')+
+        '<div class="card" style="margin-top:14px"><div class="section-title">结算台账</div>'+
+        (ledgers.length?ledgers.map(l=>'<div class="rank"><span class="nm">'+esc(l.month)+'</span><span class="meta">结算 ¥'+Math.round(Number(l.statement_total||0)).toLocaleString()+' · 确认 ¥'+Math.round(Number(l.confirmed_total||0)).toLocaleString()+' · 差异 ¥'+Math.round(Number(l.difference||0)).toLocaleString()+'</span><span class="amt">可发 ¥'+Math.round(Number(l.payable_total||0)).toLocaleString()+'</span></div>').join(''):'<div class="empty">还没有总额分配台账。只有结算单总额时用「按总额分配」。</div>')+'</div>';
     }
     $('#main').innerHTML=head('推广团队','Promoters · 报备、归属保护、佣金自动结算',
       admin?'<button class="btn sm" data-act="agent-add">'+ico('plus',14)+'新增推广员</button>':'')+
       '<div class="tabs">'+[['overview','概览'],['agents','成员'],['commission','佣金']].map(([k,t])=>'<button class="'+(scope===k?'on':'')+'" data-scope="'+k+'">'+t+'</button>').join('')+'</div>'+body+
-      '<div class="ln"></div><div class="small-note">客户归属以首次报备为准，滚动保护（每次成交自动顺延 90 天，客户一直消费就一直是你的）；佣金直接按「客户实付金额」计：算力首月 3%、续费 1.5%（客户月花2000，你首月拿60、之后每月拿30）；各业务线费率见佣金规则；合伙人另有津贴——达标后（下级≥2人且月流水≥5000）从直接下级的佣金里划 25%。工作台金额为报备预估，正式以共绩月度结算单核账、多退少补。完整规则见工作台「佣金规则」与邀请页公示。</div>';
+      '<div class="ln"></div><div class="small-note">一个手机号只有一份客户档案，归属以首次报备为准，账单月保护（每次成交自动顺延 30 天）；换码/换人报备不会新建档案，也不会自动改归属；保护期后转移需管理员输入密码、填写原因并留痕。已确认订单的佣金归属按下单时锁定，转客户不追溯。佣金按「客户实付金额」计：算力首月 5%、续费 2.5%（客户月花2000，你首月拿100、之后每月拿50）；海外走量单按 3%/1.5%；建站/OPC/公寓三条认证业务线需认证后报备；带教奖——你带的新人出首单，公司另发他首单佣金的 25%，单笔最高 100 元，一次性；续费不抽，<b>不扣下级</b>。工作台金额为报备预估，正式以共绩月度结算单核账、多退少补。完整规则见 <a href="/rules.html" target="_blank" style="color:var(--accent)">《线上合伙人规则》v9</a>。</div>';
     $('#main').querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>viewSales(b.dataset.scope));
     bindEffects($('#main'));bindMain();
   }catch(e){$('#main').innerHTML=errBox(e)}
@@ -1042,10 +1159,17 @@ function agentForm(a){
     '<div class="field"><label>角色</label><select id="ag_role"><option value="agent">推广员</option><option value="leader">合伙人（可带人）</option><option value="staff">普通员工</option></select></div>'+
     '<div class="field"><label>上级合伙人</label><select id="ag_parent" style="width:100%;height:42px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)"><option value="0">无</option></select></div>'+
     '<div class="field"><label>渠道码</label><input id="ag_code" placeholder="如 A01"></div>'+
-    '<div class="field"><label>默认实付比例（%）</label><input id="ag_rate" type="number" value="40" min="0" max="100"></div>'+
+    '<div class="field"><label>协议归档链接（签署后粘贴）</label><input id="ag_pdf" placeholder="腾讯电子签/法大大签署后的 PDF 链接"></div>'+
+    '<div class="field"><label>合伙人类型</label><select id="ag_ptype"><option value="traffic">L1 流量合伙人</option><option value="industry">L2 行业合伙人</option><option value="resource">L3 资源合伙人</option><option value="developer">开发者/交付</option><option value="staff">内部员工</option></select></div>'+
+    '<div class="field"><label>认证业务线（认证后才能报备）</label><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px">'+
+      ['建站服务','OPC招商','公寓出租'].map(s=>'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="ag_cert" value="'+s+'"> '+s+'</label>').join('')+
+    '</div></div>'+
     '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="ag_save">保存</button></div>',
   sh=>{
-    if(a){sh.querySelector('#ag_role').value=a.role_type||'agent';sh.querySelector('#ag_code').value=a.channel_code||'';sh.querySelector('#ag_rate').value=Math.round(Number(a.commission_rate||0.4)*100)}
+    if(a){sh.querySelector('#ag_role').value=a.role_type||'agent';sh.querySelector('#ag_code').value=a.channel_code||'';sh.querySelector('#ag_ptype').value=a.partner_type||'traffic';sh.querySelector('#ag_pdf').value=a.agreement_pdf_url||'';
+      const cert=String(a.certified_lines||'').split(',').map(s=>s.trim());
+      sh.querySelectorAll('.ag_cert').forEach(cb=>{cb.checked=cert.includes(cb.value)});
+    }
     api('agents').then(d=>{
       const sel=sh.querySelector('#ag_parent');
       (d.items||[]).filter(x=>x.role_type==='leader'&&x.id!==id).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;sel.appendChild(o)});
@@ -1055,13 +1179,178 @@ function agentForm(a){
     sh.querySelector('[data-close]').onclick=closeSheet;
     sh.querySelector('#ag_save').onclick=async()=>{
       const body={role_type:sh.querySelector('#ag_role').value,parent_id:sh.querySelector('#ag_parent').value,
-        channel_code:sh.querySelector('#ag_code').value.trim(),commission_rate:(Number(sh.querySelector('#ag_rate').value)||0)/100};
+        channel_code:sh.querySelector('#ag_code').value.trim(),
+        partner_type:sh.querySelector('#ag_ptype').value,
+        certified_lines:Array.from(sh.querySelectorAll('.ag_cert')).filter(cb=>cb.checked).map(cb=>cb.value).join(','),
+        agreement_pdf_url:sh.querySelector('#ag_pdf').value.trim()};
       if(!a){const uid=sh.querySelector('#ag_user').value;if(!uid){alert('请选择成员');return}body.id=uid}
       else body.id=id;
       try{await api('agents',{method:'POST',body});closeSheet();viewSales('agents')}catch(e){alert(e.message)}
     };
   });
 }
+function payoutSheet(pend){
+  const total=Math.round(pend.reduce((s,x)=>s+Number(x.payable_amount||x.amount||0),0)*100)/100;
+  const fmt=v=>'¥'+Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  openSheet('<h3>发放佣金</h3>'+
+    '<p class="small-note" style="margin-bottom:12px">本次 '+pend.length+' 条，可发合计 <b>'+fmt(total)+'</b>（已扣准备金后的可发金额）。税/票按实际方式处理；这里只登记本次代扣税额与打款备注。</p>'+
+    '<div class="field"><label>税务方式</label><select id="po_tax"><option value="individual">个人劳务（代扣个税）</option><option value="business">个体户（凭发票）</option><option value="company">企业（凭发票）</option><option value="">暂不扣税 / 待财务确认</option></select></div>'+
+    '<div class="field"><label>本次代扣税额（元，可不填）</label><input id="po_taxamt" inputmode="decimal" placeholder="0"></div>'+
+    '<div class="field"><label>打款备注/流水号</label><input id="po_ref" maxlength="64" placeholder="如 2026-11 银行批次"></div>'+
+    '<div class="field"><label>管理员密码（二次确认）</label><input id="po_pwd" type="password" autocomplete="current-password" placeholder="确认发放必须输入"></div>'+
+    '<div class="small-note" style="margin-top:10px">税额会按每条可发金额占比分摊；实发=可发−税。财务实际打款以银行流水为准。</div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="po_save">确认发放</button></div>',
+  sh=>{
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#po_save').onclick=async()=>{
+      const taxMode=sh.querySelector('#po_tax').value;
+      const tax=sh.querySelector('#po_taxamt').value.trim();
+      const ref=sh.querySelector('#po_ref').value.trim();
+      const pwd=sh.querySelector('#po_pwd').value;
+      if(!pwd){alert('请输入管理员密码');return}
+      try{
+        const r=await api('commission/settle',{method:'POST',body:{ids:pend.map(x=>x.id),tax_mode:taxMode,tax_amount:tax,payout_ref:ref,admin_password:pwd}});
+        openSheet('<h3>发放完成</h3>'+
+          '<div class="kv"><span>结算条数</span><span>'+Number(r.settled||0)+'</span></div>'+
+          '<div class="kv"><span>应发合计</span><span>'+fmt(r.total_payable)+'</span></div>'+
+          '<div class="kv"><span>代扣税</span><span>'+fmt(r.tax_total)+'</span></div>'+
+          '<div class="kv"><span>实发合计</span><span>'+fmt(r.net_total)+'</span></div>'+
+          '<p class="small-note" style="margin-top:10px">已标记「已结算」。税票/银行流水由财务归档；下一期结算单核账仍可调整。</p>'+
+          '<div class="foot"><button class="btn" data-close>完成</button></div>',
+        x=>{x.querySelector('[data-close]').onclick=()=>{closeSheet();viewSales('commission')}});
+      }catch(e){alert(e.message)}
+    };
+  });
+}
+
+function commissionAllocateForm(){
+  const now=new Date();
+  const last=new Date(now.getFullYear(),now.getMonth()-1,1);
+  const def=last.getFullYear()+'-'+String(last.getMonth()+1).padStart(2,'0');
+  openSheet('<h3>按总额分配</h3>'+
+    '<p class="small-note" style="margin-bottom:12px">只有结算单总额、没有明细时用。系统按当月已确认订单的金额占比分配，再按规则计佣；准备金先扣下，剩余为“可发”。</p>'+
+    '<div class="field"><label>结算月份</label><input id="al_month" type="month" value="'+def+'"></div>'+
+    '<div class="field"><label>结算单总额（元）</label><input id="al_total" inputmode="decimal" placeholder="共绩结算单总额"></div>'+
+    '<div class="field"><label>准备金比例（%）</label><input id="al_reserve" type="number" min="0" max="50" value="20"></div>'+
+    '<div class="note" style="margin-bottom:12px"><p>差异 = 结算单总额 − 已确认订单合计。正数说明有消费未登记，负数说明确认订单超过结算单（退款/多报），需要复核。</p></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="al_save">开始分配</button></div>',
+  sh=>{
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#al_save').onclick=async()=>{
+      const month=sh.querySelector('#al_month').value;
+      const total=sh.querySelector('#al_total').value.trim();
+      const reserve=Number(sh.querySelector('#al_reserve').value)||0;
+      if(!/^\d{4}-\d{2}$/.test(month)){alert('请选择结算月份');return}
+      if(!total||Number(total)<=0){alert('请填写结算单总额');return}
+      if(!confirm('按 '+month+' 的已确认订单占比分配 ¥'+total+'？会覆盖当月待结算佣金。'))return;
+      try{
+        const r=await api('commission/allocate-total',{method:'POST',body:{month,total,reserve_rate:reserve/100}});
+        const fmt=v=>'¥'+Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+        openSheet('<h3>分配完成</h3>'+
+          '<div class="kv"><span>结算单总额</span><span>'+fmt(r.statement_total)+'</span></div>'+
+          '<div class="kv"><span>已确认订单合计</span><span>'+fmt(r.confirmed_total)+'</span></div>'+
+          '<div class="kv"><span>差异</span><span>'+fmt(r.difference)+'</span></div>'+
+          '<div class="kv"><span>分配客户数</span><span>'+Number(r.customers_count||0)+'</span></div>'+
+          '<div class="kv"><span>佣金应发</span><span>'+fmt(Number(r.reserve_total||0)+Number(r.payable_total||0))+'</span></div>'+
+          '<div class="kv"><span>准备金（'+Math.round(Number(r.reserve_rate||0)*100)+'%）</span><span>'+fmt(r.reserve_total)+'</span></div>'+
+          '<div class="kv"><span>本期可发</span><span>'+fmt(r.payable_total)+'</span></div>'+
+          '<p class="small-note" style="margin-top:10px">差异为正：结算单有未登记消费；为负：确认订单超过结算单，需复核退款/多报。台账已记入「结算台账」。</p>'+
+          '<div class="foot"><button class="btn" data-close>完成</button></div>',
+        x=>{x.querySelector('[data-close]').onclick=()=>{closeSheet();viewSales('commission')}});
+      }catch(e){alert(e.message)}
+    };
+  });
+}
+
+function commissionImportForm(){
+  const now=new Date();
+  const last=new Date(now.getFullYear(),now.getMonth()-1,1);
+  const def=last.getFullYear()+'-'+String(last.getMonth()+1).padStart(2,'0');
+  const tpl='订单号,手机号,渠道码,合伙人姓名,业务线,金额,档位\nGJ2026...,13800000000,CY001-K3,小陈,算力,2000,首月\n';
+  const tplHref='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+tpl);
+  openSheet('<h3>结算单导入</h3>'+
+    '<p class="small-note" style="margin-bottom:12px">支持 CSV。优先按订单号/手机号匹配客户，再按渠道码/合伙人姓名匹配。导入会覆盖当月“待结算”的销售佣金；带教奖是一次性支出，不随导入重算。</p>'+
+    '<div class="field"><label>结算月份</label><input id="imp_month" type="month" value="'+def+'"></div>'+
+    '<div class="field"><label>CSV 文件</label><input id="imp_file" type="file" accept=".csv,.txt"></div>'+
+    '<div class="field"><label>或粘贴 CSV</label><textarea id="imp_text" style="min-height:110px" placeholder="订单号,手机号,渠道码,合伙人姓名,业务线,金额,档位"></textarea></div>'+
+    '<div class="small-note" style="margin-bottom:10px">表头可用：订单号/手机号/渠道码/合伙人姓名/业务线/金额/档位。没有订单号时可用手机号；没有客户时可用渠道码或姓名。 <a href="'+tplHref+'" download="结算单导入模板.csv" style="color:var(--accent)">下载模板</a></div>'+
+    '<div class="field"><label>预览</label><div id="imp_preview" class="small-note">选择文件或粘贴后点“解析预览”。</div></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn ghost" id="imp_preview_btn">解析预览</button><button class="btn" id="imp_save">确认导入</button></div>',
+  sh=>{
+    const parse=()=>{
+      const text=sh.querySelector('#imp_text').value.trim();
+      if(!text) throw new Error('请先选择 CSV 文件或粘贴内容');
+      const rows=[];let row=[],cur='',q=false;
+      for(let i=0;i<text.length;i++){const c=text[i];
+        if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++} else q=false } else cur+=c }
+        else { if(c==='"')q=true; else if(c===','){row.push(cur);cur=''} else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''} else if(c!=='\r')cur+=c }
+      }
+      row.push(cur); if(row.some(x=>String(x).trim()!==''))rows.push(row);
+      if(rows.length<2) throw new Error('CSV 至少要有表头和一行数据');
+      const head=rows[0].map(x=>String(x).trim().toLowerCase());
+      const find=(names)=>head.findIndex(h=>names.some(n=>h===n.toLowerCase()||h.includes(n.toLowerCase())));
+      const idx={
+        order_id:find(['订单号','共绩订单号','order_id','order']),
+        phone:find(['手机号','客户手机号','phone','mobile']),
+        agent_code:find(['渠道码','渠道编号','agent_code','code','推广码']),
+        agent_name:find(['合伙人','推广员','agent_name','姓名']),
+        biz_line:find(['业务线','产品线','产品','biz_line','line']),
+        amount:find(['金额','实付','流水','消费','应付','amount','gross']),
+        tier:find(['档位','首月续费','tier','类型'])
+      };
+      if(idx.amount<0) throw new Error('没识别到“金额”列');
+      const items=[];
+      for(const r of rows.slice(1)){
+        const get=i=>i>=0?String(r[i]||'').trim():'';
+        const amount=get(idx.amount).replace(/[^0-9.]/g,'');
+        if(!amount) continue;
+        items.push({order_id:get(idx.order_id),phone:get(idx.phone),agent_code:get(idx.agent_code),agent_name:get(idx.agent_name),biz_line:get(idx.biz_line),amount,tier:get(idx.tier)});
+      }
+      if(!items.length) throw new Error('没有解析到有效数据行');
+      return {items,idx};
+    };
+    const preview=()=>{
+      try{
+        const {items,idx}=parse();
+        const cols=Object.entries(idx).filter(([k,v])=>v>=0).map(([k])=>k).join(' / ');
+        sh.querySelector('#imp_preview').innerHTML='共 <b>'+items.length+'</b> 行；识别列：'+esc(cols||'—')+'<br>'+items.slice(0,5).map(x=>esc([x.order_id,x.phone,x.agent_code,x.agent_name,x.biz_line,x.amount,x.tier].filter(Boolean).join(' · '))).join('<br>');
+      }catch(e){sh.querySelector('#imp_preview').textContent=e.message}
+    };
+    sh.querySelector('#imp_file').onchange=async e=>{
+      const f=e.target.files[0]; if(!f)return;
+      const buf=await f.arrayBuffer();
+      let text='';
+      try{ text=new TextDecoder('utf-8',{fatal:true}).decode(buf) }
+      catch(e){ try{ text=new TextDecoder('gbk').decode(buf) }catch(e2){ text=new TextDecoder('utf-8').decode(buf) } }
+      sh.querySelector('#imp_text').value=text;
+      preview();
+    };
+    sh.querySelector('#imp_preview_btn').onclick=preview;
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#imp_save').onclick=async()=>{
+      let items;
+      try{ items=parse().items }catch(e){ alert(e.message); return }
+      const month=sh.querySelector('#imp_month').value;
+      if(!/^\d{4}-\d{2}$/.test(month)){alert('请选择结算月份');return}
+      if(!confirm('确认导入 '+items.length+' 行？会覆盖 '+month+' 当月“待结算”的销售佣金；带教奖不随导入重算。'))return;
+      try{
+        const r=await api('commission/import',{method:'POST',body:{month,rows:items}});
+        const un=(r.unmatched||[]).slice(0,5).map(x=>'<div class="small-note">'+esc(x.order_id||x.phone||x.agent_code||x.agent_name||'—')+' · '+esc(x.reason||'')+'</div>').join('');
+        openSheet('<h3>导入完成</h3>'+
+          '<div class="kv"><span>月份</span><span>'+esc(r.month||month)+'</span></div>'+
+          '<div class="kv"><span>匹配行数</span><span>'+Number(r.matched||0)+'</span></div>'+
+          '<div class="kv"><span>生成佣金记录</span><span>'+Number(r.generated||0)+'</span></div>'+
+          '<div class="kv"><span>未匹配</span><span>'+Number(r.unmatched_count||0)+'</span></div>'+
+          '<div class="kv"><span>导入流水合计</span><span>¥'+Number(r.total||0).toLocaleString()+'</span></div>'+
+          (un?'<div class="note" style="margin-top:10px"><b>未匹配示例：</b>'+un+'</div>':'')+
+          '<p class="small-note" style="margin-top:10px">已按规则重算；正式结算前可在「佣金」页查看明细，差异用「结算单核账」再调。</p>'+
+          '<div class="foot"><button class="btn" data-close>完成</button></div>',
+        x=>{x.querySelector('[data-close]').onclick=()=>{closeSheet();viewSales('commission')}});
+      }catch(e){alert(e.message)}
+    };
+  });
+}
+
 function commissionRulesForm(){
   api('commission/rules').then(d=>{
     const rows=(d.items||[]).map(r=>'<div class="kv" style="grid-template-columns:1fr 70px"><span>'+esc(r.biz_line)+' · '+esc(r.tier)+'</span><span class="amt">'+Math.round(r.rate*100)+'%</span></div>').join('');
@@ -1069,7 +1358,7 @@ function commissionRulesForm(){
       '<p class="small-note" style="margin-top:12px">在下方修改或新增一条规则（同一业务线＋档位覆盖旧值）。</p>'+
       '<div class="field"><label>业务线</label><input id="ru_line" placeholder="如 算力 / 海外模型"></div>'+
       '<div class="field"><label>档位</label><input id="ru_tier" placeholder="如 常规 / 续费 / 旗舰"></div>'+
-      '<div class="field"><label>实付比例（%）</label><input id="ru_rate" type="number" value="40" min="0" max="100"></div>'+
+      '<div class="field"><label>实付比例（%）</label><input id="ru_rate" type="number" value="5" min="0" max="100"></div>'+
       '<div class="foot"><button class="btn ghost" data-close>关闭</button><button class="btn" id="ru_save">保存规则</button></div>',
     sh=>{
       sh.querySelector('[data-close]').onclick=closeSheet;
@@ -1080,36 +1369,108 @@ function commissionRulesForm(){
   }).catch(e=>alert(e.message));
 }
 
+/* ---------- 成品合作 ---------- */
+async function viewProducts(){
+  try{
+    const [a,p]=await Promise.all([api('product/applications'),api('product/partners')]);
+    const apps=(a.items||[]),parts=(p.items||[]);
+    const pending=apps.filter(x=>x.status==='pending');
+    const rejected=apps.filter(x=>x.status==='rejected');
+    const row=x=>{
+      const isPending=x.status==='pending';
+      return '<div class="card"><div class="item-hd"><div><div class="nm">'+esc(x.product_name)+'</div><div class="meta">'+esc(x.category||'AI工具')+' · '+esc(x.name)+' · '+esc(x.phone)+'</div></div><span class="pill '+(x.status==='approved'?'g':x.status==='pending'?'w':'')+'" style="margin-left:auto">'+esc(x.status==='approved'?'已上架':x.status==='pending'?'待审核':'已驳回')+'</span></div>'+
+        '<div class="meta" style="margin-top:6px">'+esc(x.description||'—')+'</div>'+
+        '<div class="meta" style="margin-top:6px"><a href="'+esc(x.product_url)+'" target="_blank" rel="noopener" style="color:var(--accent)">'+esc(x.product_url)+'</a></div>'+
+        (x.code?'<div class="kv" style="margin-top:8px"><span>合作码</span><span><b>'+esc(x.code)+'</b> · 点击 '+Number(x.clicks||0)+' · 成交 '+Number(x.conversions||0)+' · 佣金 ¥'+Number(x.commission||0).toLocaleString()+'</span></div>':'')+
+        (isPending?'<div class="acts" style="margin-top:10px"><button class="btn sm" data-pa="'+x.id+'">审核通过</button><button class="btn sm ghost" data-pr="'+x.id+'">驳回</button></div>':'')+
+        '</div>';
+    };
+    const pendingHtml=pending.length?pending.map(row).join(''):'<div class="empty">没有待审核的成品申请。</div>';
+    const approved=apps.filter(x=>x.status==='approved');
+    $('#main').innerHTML=head('成品合作','Products · 外部成品自入驻、专属码、点击/成交回传','<a class="btn sm ghost" href="/products.html" target="_blank">打开前台页</a>')+
+      '<div class="section-title">待审核 ('+pending.length+')</div><div class="grid g2">'+pendingHtml+'</div>'+
+      '<div class="section-title" style="margin-top:22px">已上架 ('+approved.length+')</div><div class="grid g2">'+(approved.length?approved.map(row).join(''):'<div class="empty">还没有已上架成品。</div>')+'</div>'+
+      '<div class="ln"></div><div class="small-note">客户点前台「访问产品」走 <code>/go/合作码</code>，自动记录点击并带 UTM。合作方成交后调 <code>POST /api/product/postback</code> 回传订单；没有回传的订单不计佣。驳回不收钱，审核通过收一次管理员密码。</div>';
+    $('#main').querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>productApprove(apps.find(x=>x.id===Number(b.dataset.pa))));
+    $('#main').querySelectorAll('[data-pr]').forEach(b=>b.onclick=async()=>{
+      const note=prompt('驳回原因（选填）','')||'';
+      try{await api('product/approve',{method:'POST',body:{id:Number(b.dataset.pr),status:'rejected',note}});viewProducts()}catch(e){alert(e.message)}
+    });
+  }catch(e){$('#main').innerHTML=errBox(e)}
+}
+function productApprove(x){
+  if(!x)return;
+  openSheet('<h3>审核成品：'+esc(x.product_name)+'</h3>'+
+    '<div class="txt small">'+esc(x.description||'—')+'<br><a href="'+esc(x.product_url)+'" target="_blank" rel="noopener" style="color:var(--accent)">'+esc(x.product_url)+'</a></div>'+
+    '<div class="field"><label>合作方式</label><select id="pa_type"><option value="revshare">按成交额分成</option><option value="cpa">按有效订单 CPA</option><option value="cpc">按有效点击 CPC</option></select></div>'+
+    '<div class="field"><label>比例（%）/ 单价（元）</label><input id="pa_val" inputmode="decimal" value="'+Number(x.commission_value||0)+'"></div>'+
+    '<div class="field"><label>备注</label><input id="pa_note" value="'+esc(x.note||'')+'" placeholder="如 10% 分成，月结"></div>'+
+    '<div class="field"><label>管理员密码（审核通过需二次确认）</label><input id="pa_pwd" type="password" autocomplete="current-password"></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="pa_go">通过并生成合作码</button></div>',
+  sh=>{
+    sh.querySelector('#pa_type').value=x.commission_type||'revshare';
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#pa_go').onclick=async()=>{
+      const pwd=sh.querySelector('#pa_pwd').value;if(!pwd){alert('请输入管理员密码');return}
+      try{
+        const r=await api('product/approve',{method:'POST',body:{id:x.id,status:'approved',commission_type:sh.querySelector('#pa_type').value,commission_value:sh.querySelector('#pa_val').value,note:sh.querySelector('#pa_note').value,admin_password:pwd}});
+        openSheet('<h3>已上架</h3><div class="card" style="line-height:2"><div>产品：<b>'+esc(x.product_name)+'</b></div><div>合作码：<b style="letter-spacing:.08em">'+esc(r.code)+'</b></div><div>回传密钥：<b style="word-break:break-all">'+esc(r.secret)+'</b></div><div>跳转链接：<code>'+location.origin+'/go/'+esc(r.code)+'</code></div></div><p class="small-note">把合作码和回传密钥发给合作方；密钥只显示这一次，请让对方保存。回传接口见前台「成品合作」页。</p><div class="foot"><button class="btn" id="pa_copy">复制合作码+密钥</button><button class="btn ghost" data-close>完成</button></div>',s=>{
+          s.querySelector('[data-close]').onclick=()=>{closeSheet();viewProducts()};
+          s.querySelector('#pa_copy').onclick=()=>{navigator.clipboard.writeText('合作码：'+r.code+'\n回传密钥：'+r.secret+'\n跳转链接：'+location.origin+'/go/'+r.code);s.querySelector('#pa_copy').textContent='已复制'};
+        });
+      }catch(e){alert(e.message)}
+    };
+  });
+}
+
 /* ---------- 客户 ---------- */
 async function viewCustomers(){
   try{
     const d=await api('customers');
-    const cards=d.items.length?d.items.map(c=>
+    const all=d.items||[];
+    const pending=all.filter(c=>(c.stage==='已成交'&&!c.upstream_order_id)||c.order_status==='pending'||(S.user.role==='admin'&&!Number(c.phone_verified)));
+    const items=S.custPending?pending:all;
+    const cards=items.length?items.map(c=>
       '<div class="card"><div class="item-hd"><div><div class="nm">'+esc(c.name)+'</div><div class="meta">'+esc(c.company||'—')+' · 负责人 '+esc(c.owner_name)+'</div></div>'+
       '<span class="pill'+(c.stage==='已成交'?' g':c.stage==='报价'?' w':'')+'" style="margin-left:auto">'+esc(c.stage)+'</span></div>'+
-      '<div class="meta">'+esc(c.biz_line||'算力')+(c.source_agent_name?' · 来源 '+esc(c.source_agent_name):'')+(c.channel_code?' · 码 '+esc(c.channel_code):'')+
-      (c.report_date?' · 报备 '+esc(c.report_date):'')+(c.amount?' · 金额 '+esc(c.amount):'')+(c.mine?'':' · <span style="color:var(--amber)">联系方式仅负责人与推广员可见</span>')+'</div>'+
+      '<div class="meta">'+esc(c.biz_line||'算力')+(c.source_agent_name?' · 来源 '+esc(c.source_agent_name):' · 公司直属')+(c.channel_code?' · 码 '+esc(c.channel_code):'')+
+      (c.industry?' · '+esc(c.industry):'')+(c.city?' · '+esc(c.city):'')+
+      (c.use_case?' · '+esc(c.use_case).slice(0,40):'')+
+      (c.report_date?' · 报备 '+esc(c.report_date):'')+(c.amount?' · 金额 '+esc(c.amount):'')+
+      (c.order_count?' · 订单 '+c.order_count+' 笔':'')+
+      (c.upstream_order_id?' · 最近 '+esc(c.upstream_order_id):(c.stage==='已成交'?' · <span style="color:var(--amber)">待绑定订单</span>':''))+
+      (c.order_status==='pending'?' · <span style="color:var(--amber)">待核订单</span>':c.order_status==='confirmed'?' · <span style="color:var(--green,#3fb950)">订单已确认</span>':c.order_status==='rejected'?' · <span style="color:var(--red,#ff6b6b)">订单已驳回</span>':'')+
+      (Number(c.phone_verified)?' · <span style="color:var(--green,#3fb950)">手机已核验</span>':' · <span style="color:var(--amber)">手机待核验</span>')+
+      (c.protected_until?' · 保护至 '+esc(c.protected_until):'')+
+      (c.mine?'':' · <span style="color:var(--amber)">联系方式仅负责人与推广员可见</span>')+'</div>'+
       '<div class="acts"><button class="btn sm ghost" data-act="cust-open" data-id="'+c.id+'">查看详情</button>'+
-      (c.mine?'<button class="btn sm ghost" data-act="edit-customer" data-id="'+c.id+'">编辑</button><button class="btn sm danger" data-act="del" data-kind="customers" data-id="'+c.id+'">删除</button>':'')+
-      '</div></div>').join(''):'<div class="empty">还没有客户档案。</div>';
-    $('#main').innerHTML=head('客户档案','Customers · 列表全员可见，联系方式仅负责人与老板可见','<button class="btn sm" data-act="new-customer">'+ico('plus',14)+'新增客户</button>')+'<div class="grid g2">'+cards+'</div>';
+      (c.mine?'<button class="btn sm ghost" data-act="edit-customer" data-id="'+c.id+'">编辑</button>':'')+
+      (S.user.role==='admin'?'<button class="btn sm danger" data-act="del" data-kind="customers" data-id="'+c.id+'">删除</button>':'')+
+      '</div></div>').join(''):'<div class="empty">'+(S.custPending?'没有待处理的客户。':'还没有客户档案。')+'</div>';
+    $('#main').innerHTML=head('客户档案','Customers · 列表全员可见，联系方式仅负责人与老板可见','<button class="btn sm ghost" data-act="filter-pending">'+(S.custPending?'显示全部':'只看待处理'+(pending.length?' ('+pending.length+')':''))+'</button><button class="btn sm" data-act="new-customer">'+ico('plus',14)+'新增客户</button>')+'<div class="grid g2">'+cards+'</div>';
     bindMain();
   }catch(e){$('#main').innerHTML=errBox(e)}
 }
 function customerForm(c){
   c=c||{};
   const stages=['线索','已沟通','报价','谈判','已成交','已流失'];
-  const lines=['算力','海外模型','裸金属','服务器售卖','OPC招商','公寓出租','建站服务','训力券'];
+  const lines=['算力','海外模型','海外模型走量','裸金属','服务器售卖','OPC招商','公寓出租','建站服务','训力券'];
   openSheet('<h3>'+(c.id?'编辑客户':'新增客户')+'</h3>'+
     '<div class="field"><label>客户 / 联系人名称</label><input id="c_name" value="'+esc(c.name||'')+'"></div>'+
     '<div class="field"><label>公司</label><input id="c_company" value="'+esc(c.company||'')+'"></div>'+
     '<div class="field"><label>联系人 / 职务</label><input id="c_contact" value="'+esc(c.contact||'')+'"></div>'+
     '<div class="field"><label>手机（留手机号才能享98折）</label><input id="c_phone" value="'+esc(c.phone||'')+'"></div>'+
     '<div class="field"><label>微信</label><input id="c_wechat" value="'+esc(c.wechat||'')+'"></div>'+
-    '<div class="field"><label>行业</label><input id="c_industry" value="'+esc(c.industry||'')+'"></div>'+
+    '<div class="field"><label>行业</label><input id="c_industry" value="'+esc(c.industry||'')+'" placeholder="如 AI短剧 / 跨境电商 / 高校"></div>'+
+    '<div class="field"><label>城市</label><input id="c_city" value="'+esc(c.city||'')+'" placeholder="如 深圳"></div>'+
+    '<div class="field"><label>使用场景 / 买来做什么</label><textarea id="c_usecase" style="min-height:60px" placeholder="如 跑 ComfyUI 出图、7B 模型微调、课程实训">'+esc(c.use_case||'')+'</textarea></div>'+
+    '<div class="field"><label>地址（选填，便于上门/开票）</label><input id="c_address" value="'+esc(c.address||'')+'"></div>'+
+    '<div class="field"><label>开票名称（选填）</label><input id="c_invoice" value="'+esc(c.invoice_title||'')+'" placeholder="公司全称"></div>'+
+    '<div class="field"><label>税号（选填）</label><input id="c_taxno" value="'+esc(c.tax_no||'')+'"></div>'+
     '<div class="field"><label>业务线</label><select id="c_bizline">'+lines.map(s=>'<option>'+s+'</option>').join('')+'</select></div>'+
-    '<div class="field"><label>报备推广员</label><select id="c_agent" style="width:100%;height:42px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)"><option value="">本人（'+esc(S.user.name)+'）</option></select></div>'+
+    (S.user.role==='admin'?'<div class="field"><label>报备推广员</label><select id="c_agent" style="width:100%;height:42px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)"><option value="">公司直属（不计个人业绩）</option></select></div>':'')+
     '<div class="field"><label>渠道码（选填）</label><input id="c_code" value="'+esc(c.channel_code||'')+'" placeholder="如 A01"></div>'+
+    '<p class="small-note" style="margin:-4px 0 12px">建站 / OPC / 公寓需先认证，未认证提交会被拒绝；海外走量单按 3% / 1.5% 计佣。手机号一个号只能建一份档案，换码不会抢走归属。</p>'+
     '<div class="field"><label>阶段</label><select id="c_stage">'+stages.map(s=>'<option>'+s+'</option>').join('')+'</select></div>'+
     '<div class="field"><label>预计金额（元）</label><input id="c_amount" value="'+esc(c.amount||'')+'" placeholder="客户实付金额"></div>'+
     '<div class="kv" id="c_est" style="display:none;grid-template-columns:auto 1fr;align-items:center;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:12px"></div>'+
@@ -1119,10 +1480,10 @@ function customerForm(c){
     sh.querySelector('#c_stage').value=c.stage||'线索';
     sh.querySelector('#c_bizline').value=c.biz_line||'算力';
     // 当场换算：填了金额就实时显示这单佣金，不用等月底
-    const RATE={'算力':[0.03,0.015],'裸金属':[0.03,0.015],'海外模型':[0.03,0.02],'训力券':[0.03,0.02],'建站服务':[0.10,0.05],'OPC招商':[0.08,0.06],'公寓出租':[0.20,0.10],'服务器售卖':[0.02,0.02]};
+    const RATE={'算力':[0.05,0.025],'裸金属':[0.05,0.025],'海外模型':[0.05,0.025],'海外模型走量':[0.03,0.015],'训力券':[0.05,0.025],'建站服务':[0.10,0.05],'OPC招商':[0.08,0.06],'公寓出租':[0.20,0.10],'服务器售卖':[0.02,0.02]};
     const upd=()=>{
       const amt=Number((sh.querySelector('#c_amount').value||'').replace(/[^0-9.]/g,''))||0;
-      const r=RATE[sh.querySelector('#c_bizline').value]||[0.05,0.03];
+      const r=RATE[sh.querySelector('#c_bizline').value]||[0.05,0.025];
       const box=sh.querySelector('#c_est');
       if(!amt){box.style.display='none';return}
       box.style.display='grid';
@@ -1131,15 +1492,17 @@ function customerForm(c){
     sh.querySelector('#c_amount').oninput=upd;
     sh.querySelector('#c_bizline').onchange=upd;
     if(c.amount)setTimeout(upd,0);
-    api('agents').then(d=>{
-      const sel=sh.querySelector('#c_agent');
-      (d.items||[]).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=(x.team_no?'No.'+x.team_no+' · ':'')+x.name;sel.appendChild(o)});
-      if(c.source_agent_id)sel.value=c.source_agent_id;
+    const agentSel=sh.querySelector('#c_agent');
+    if(agentSel) api('agents').then(d=>{
+      (d.items||[]).filter(x=>x.role!=='admin').forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=(x.team_no?'No.'+x.team_no+' · ':'')+x.name;agentSel.appendChild(o)});
+      if(c.source_agent_id)agentSel.value=c.source_agent_id;
     }).catch(()=>{});
     sh.querySelector('[data-close]').onclick=closeSheet;
     sh.querySelector('#c_save').onclick=async()=>{
-      const body={name:$('#c_name').value,company:$('#c_company').value,contact:$('#c_contact').value,phone:$('#c_phone').value,wechat:$('#c_wechat').value,industry:$('#c_industry').value,stage:$('#c_stage').value,amount:$('#c_amount').value,note:$('#c_note').value,
-        biz_line:$('#c_bizline').value,channel_code:$('#c_code').value.trim(),source_agent_id:$('#c_agent').value||''};
+      const body={name:$('#c_name').value,company:$('#c_company').value,contact:$('#c_contact').value,phone:$('#c_phone').value,wechat:$('#c_wechat').value,
+        industry:$('#c_industry').value,city:$('#c_city').value,use_case:$('#c_usecase').value,address:$('#c_address').value,
+        invoice_title:$('#c_invoice').value,tax_no:$('#c_taxno').value,stage:$('#c_stage').value,amount:$('#c_amount').value,note:$('#c_note').value,
+        biz_line:$('#c_bizline').value,channel_code:$('#c_code').value.trim(),source_agent_id:(sh.querySelector('#c_agent')||{}).value||''};
       try{if(c.id)await api('customers/'+c.id,{method:'PUT',body});else await api('customers',{method:'POST',body});closeSheet();go('customers')}catch(e){alert(e.message)}
     };
   });
@@ -1147,22 +1510,106 @@ function customerForm(c){
 async function openCustomer(id){
   try{
     const d=await api('customers/'+id);const c=d.item;
-    let notes=[];try{notes=(await api('customers/'+id+'/notes')).items}catch(e){}
+    let notes=[],events=[];const orders=d.orders||[];
+    try{notes=(await api('customers/'+id+'/notes')).items}catch(e){}
+    try{events=(await api('customers/'+id+'/events')).items}catch(e){}
+    const evName={lead_created:'客户报备',stage_changed:'阶段变更',deal_closed:'成交确认',order_bound:'订单绑定',order_confirmed:'订单确认',order_rejected:'订单驳回',phone_verified:'手机核验',owner_changed:'归属变更',attribution_conflict:'归属冲突',commission_generated:'佣金预估',commission_confirmed:'佣金确认',commission_paid:'佣金发放'};
+    const eventsHtml=events.length?events.map(e=>'<div class="cmt"><div class="txt"><b>'+esc(evName[e.type]||e.type)+'</b>'+(e.amount?' · ¥'+Number(e.amount).toLocaleString():'')+(e.note?' · '+esc(e.note):'')+'</div><div class="meta">'+esc(e.actor_name||'系统')+' · '+esc(e.status||'')+' · '+fmtTime(e.created_at)+'</div></div>').join(''):'<div class="small-note">还没有业绩事件。报备 / 成交 / 绑定订单后会自动记录。</div>';
     const notesHtml=notes.length?notes.map(n=>'<div class="cmt"><div class="txt">'+esc(n.content)+'</div><div class="meta">'+esc(n.user_name)+' · '+fmtTime(n.created_at)+'</div></div>').join(''):'<div class="small-note">暂无跟进记录</div>';
-    openSheet('<h3>'+esc(c.name)+'</h3>'+
-      '<div class="txt"><div>公司：'+esc(c.company||'—')+'</div><div>联系人：'+esc(c.contact||'—')+'</div><div>手机：'+esc(c.phone||'—')+'</div><div>微信：'+esc(c.wechat||'—')+'</div>'+
-      '<div>行业：'+esc(c.industry||'—')+'　阶段：'+esc(c.stage)+'　金额：'+esc(c.amount||'—')+'</div>'+(c.note?'<div style="margin-top:8px">备注：'+esc(c.note)+'</div>':'')+'</div>'+
+    const stName={pending:'待核',confirmed:'已确认',rejected:'已驳回'};
+    const ordersHtml=orders.length?orders.map(o=>'<div class="cmt"><div class="txt"><b>'+esc(o.month||'—')+' · '+esc(o.order_id)+'</b> · ¥'+Number(o.amount||0).toLocaleString()+' · '+esc(o.biz_line||'算力')+' · <span class="pill '+(o.status==='confirmed'?'g':'w')+'">'+esc(stName[o.status]||o.status)+'</span></div><div class="meta">归属 '+esc(o.agent_name||('#'+o.agent_id))+(o.confirmed_at?' · 确认 '+fmtTime(o.confirmed_at):'')+(o.note?' · '+esc(o.note):'')+'</div></div>').join(''):'<div class="small-note">还没有订单记录。客户成交后点「绑定订单」，按月记录。</div>';
+    const verified=Number(c.phone_verified||0);
+    openSheet('<h3>'+esc(c.name)+' <span class="meta" style="font-weight:400">'+esc(c.stage)+'</span></h3>'+
+      '<div class="txt"><div>公司：'+esc(c.company||'—')+'　行业：'+esc(c.industry||'—')+'　城市：'+esc(c.city||'—')+'</div>'+
+      '<div>联系人：'+esc(c.contact||'—')+'　手机：'+esc(c.phone||'—')+'　微信：'+esc(c.wechat||'—')+'</div>'+
+      '<div>业务线：'+esc(c.biz_line||'算力')+'　金额：'+esc(c.amount||'—')+'　阶段：'+esc(c.stage)+'</div>'+
+      '<div>用途：'+esc(c.use_case||'—')+'</div>'+
+      '<div>地址：'+esc(c.address||'—')+'</div>'+
+      '<div>开票：'+esc(c.invoice_title||'—')+'　税号：'+esc(c.tax_no||'—')+'</div>'+
+      '<div>来源：'+esc(c.source_agent_name||'公司直属')+'　负责人：'+esc(c.owner_name||'—')+'　保护至：'+esc(c.protected_until||'—')+'</div>'+
+      '<div>手机核验：'+(verified?'<span style="color:var(--green,#3fb950)">已核验</span> · '+esc(c.verify_note||''):'<span style="color:var(--amber)">未核验（确认订单前必须核验）</span>')+'</div>'+
+      (c.attribution_note?'<div>归属备注：'+esc(c.attribution_note)+'</div>':'')+
+      (c.note?'<div style="margin-top:8px">备注：'+esc(c.note)+'</div>':'')+'</div>'+
+      '<div class="ln"></div><div style="font-size:12.5px;font-weight:500;margin-bottom:6px">订单记录（按月）</div>'+ordersHtml+
+      '<div class="ln"></div><div style="font-size:12.5px;font-weight:500;margin-bottom:6px">业绩时间线</div>'+eventsHtml+
       '<div class="ln"></div><div style="font-size:12.5px;font-weight:500;margin-bottom:6px">跟进记录</div>'+notesHtml+
       '<div class="field" style="margin-top:12px"><textarea id="n_content" placeholder="记录本次沟通要点、下一步动作" style="min-height:72px"></textarea></div>'+
-      '<div class="foot"><button class="btn ghost" data-close>关闭</button><button class="btn" id="n_save">添加跟进</button></div>',
+      '<div class="foot"><button class="btn ghost" data-close>关闭</button>'+
+      (!verified?'<button class="btn ghost" id="o_verify">核验手机号</button>':'')+
+      (S.user.role==='admin'?'<button class="btn ghost" id="o_transfer">转移归属</button>':'')+
+      (S.user.role==='admin'&&c.order_status==='pending'&&verified?'<button class="btn" id="o_confirm">确认订单</button><button class="btn ghost" id="o_reject">驳回</button>':'')+
+      (c.stage==='已成交'?'<button class="btn" id="o_bind">绑定订单</button>':'')+
+      '<button class="btn" id="n_save">添加跟进</button></div>',
     sh=>{
       sh.querySelector('[data-close]').onclick=closeSheet;
       sh.querySelector('#n_save').onclick=async()=>{
         const v=sh.querySelector('#n_content').value.trim();if(!v)return;
         try{await api('customers/'+id+'/notes',{method:'POST',body:{content:v}});openCustomer(id)}catch(e){alert(e.message)}
       };
+      const vf=sh.querySelector('#o_verify');
+      if(vf) vf.onclick=()=>customerVerify(c);
+      const tr=sh.querySelector('#o_transfer');
+      if(tr) tr.onclick=()=>customerTransfer(c);
+      const bind=sh.querySelector('#o_bind');
+      if(bind) bind.onclick=()=>orderBindForm(c);
+      const cf=sh.querySelector('#o_confirm');
+      if(cf) cf.onclick=()=>confirmOrder(c,'confirmed');
+      const rj=sh.querySelector('#o_reject');
+      if(rj) rj.onclick=()=>confirmOrder(c,'rejected');
     });
   }catch(e){alert(e.message)}
+}
+async function customerVerify(c){
+  const method=prompt('核验方式：电话 / 微信 / 共绩订单手机号','电话核实');if(!method)return;
+  const note=prompt('核验备注（如 已电话确认本人、订单手机号一致）','')||'';
+  try{await api('customers/'+c.id+'/verify',{method:'POST',body:{method,note}});closeSheet();openCustomer(c.id)}catch(e){alert(e.message)}
+}
+async function customerTransfer(c){
+  let agents=[];
+  try{agents=(await api('agents')).items||[]}catch(e){}
+  const opts=agents.filter(a=>Number(a.id)!==Number(c.source_agent_id)&&a.role!=='admin').map(a=>'<option value="'+a.id+'">'+esc((a.team_no?'No.'+a.team_no+' · ':'')+a.name)+'</option>').join('');
+  openSheet('<h3>转移客户归属</h3>'+
+    '<p class="small-note" style="margin-bottom:12px">当前归属：<b>'+esc(c.source_agent_name||'公司直属')+'</b>，保护至 <b>'+esc(c.protected_until||'—')+'</b>。转移后新订单归接手人，<b>历史已确认订单佣金不追溯</b>；操作会写审计日志。</p>'+
+    '<div class="field"><label>接手合伙人</label><select id="tr_agent" style="width:100%;height:42px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)">'+opts+'</select></div>'+
+    '<div class="field"><label>转移原因（必填，至少 4 个字）</label><textarea id="tr_reason" style="min-height:64px" placeholder="如 原合伙人离职，客户由公司安排接手"></textarea></div>'+
+    '<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:12px"><input type="checkbox" id="tr_force"> 保护期内强制转移（原因至少 8 个字）</label>'+
+    '<div class="field"><label>管理员密码（二次确认）</label><input id="tr_pwd" type="password" autocomplete="current-password"></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn danger" id="tr_save">确认转移</button></div>',
+  sh=>{
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#tr_save').onclick=async()=>{
+      const body={to_agent_id:$('#tr_agent').value,reason:$('#tr_reason').value.trim(),force:$('#tr_force').checked,admin_password:$('#tr_pwd').value};
+      if(!body.to_agent_id){alert('请选择接手合伙人');return}
+      if(!body.reason||body.reason.length<4){alert('请填写转移原因（至少 4 个字）');return}
+      if(!body.admin_password){alert('请输入管理员密码');return}
+      if(!confirm('确认把「'+c.name+'」转给接手人？历史已确认订单佣金不追溯。'))return;
+      try{await api('customers/'+c.id+'/transfer',{method:'POST',body});closeSheet();openCustomer(c.id)}catch(e){alert(e.message)}
+    };
+  });
+}
+async function confirmOrder(c,status){
+  if(!confirm(status==='confirmed'?'确认这笔订单？确认后订单状态变为“已确认”，合伙人可见。':'驳回这笔订单？'))return;
+  const note=status==='rejected'?(prompt('驳回原因（选填）')||''):'';
+  try{await api('customers/'+c.id+'/confirm-order',{method:'POST',body:{status,note}});closeSheet();openCustomer(c.id)}catch(e){alert(e.message)}
+}
+function orderBindForm(c){
+  const defMonth=new Date(Date.now()+8*3600*1000).toISOString().slice(0,7);
+  openSheet('<h3>绑定共绩订单</h3>'+
+    '<p class="small-note" style="margin-bottom:12px">订单号在共绩控制台「订单/账单」里。每笔订单按月记录，绑定后状态为“待核”，正式佣金仍以月度结算单为准。这一单的归属按下单时锁定，之后转客户不追溯。</p>'+
+    '<div class="field"><label>共绩订单号</label><input id="ob_id" value="'+esc(c.upstream_order_id||'')+'"></div>'+
+    '<div class="field"><label>订单金额（元）</label><input id="ob_amt" inputmode="decimal" value="'+esc(c.confirmed_amount||c.amount||'')+'"></div>'+
+    '<div class="field"><label>结算月份</label><input id="ob_month" type="month" value="'+defMonth+'"></div>'+
+    '<div class="field"><label>凭证（截图链接或说明）</label><input id="ob_proof" value="'+esc(c.proof_url||'')+'" placeholder="可填截图链接或说明"></div>'+
+    '<div class="field"><label>备注</label><input id="ob_note" placeholder="如 首单 / 续费 / 客户确认"></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="ob_save">提交绑定</button></div>',
+  sh=>{
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#ob_save').onclick=async()=>{
+      const body={order_id:$('#ob_id').value.trim(),amount:$('#ob_amt').value.trim(),month:$('#ob_month').value,proof:$('#ob_proof').value.trim(),note:$('#ob_note').value.trim()};
+      if(!body.order_id||!body.amount){alert('订单号和金额必填');return}
+      try{await api('customers/'+c.id+'/bind-order',{method:'POST',body});closeSheet();openCustomer(c.id)}catch(e){alert(e.message)}
+    };
+  });
 }
 
 /* ---------- 待办 ---------- */
@@ -1299,7 +1746,7 @@ function credentialSheet(username,password,title){
     '<div class="foot"><button class="btn ghost" id="cp">复制账号密码</button><button class="btn" data-close>完成</button></div>',
   sh=>{
     sh.querySelector('[data-close]').onclick=()=>{closeSheet();go('members')};
-    sh.querySelector('#cp').onclick=()=>{navigator.clipboard.writeText('工作台：https://chiyun-ai.pages.dev/console\n账号：'+username+'\n密码：'+password);sh.querySelector('#cp').textContent='已复制'};
+    sh.querySelector('#cp').onclick=()=>{navigator.clipboard.writeText('工作台：'+location.origin+'/console\n账号：'+username+'\n密码：'+password);sh.querySelector('#cp').textContent='已复制'};
   });
 }
 function memberForm(){
@@ -1325,24 +1772,55 @@ async function viewInvites(){
   try{
     const admin=S.user.role==='admin';
     const d=await api('invites');
+    let apps=[];
+    if(admin){ try{ apps=(await api('applications')).items||[] }catch(e){} }
+    const typeName={traffic:'L1 流量',industry:'L2 行业',resource:'L3 资源',developer:'开发者',staff:'员工'};
+    const appsCard=admin?'<div class="card" style="margin-bottom:14px"><div class="section-title">招募申请</div>'+
+      (apps.length?apps.map(a=>'<div class="chk" style="cursor:default"><div style="flex:1"><div style="font-size:13px">'+esc(a.name)+' <span class="pill">'+esc(typeName[a.partner_type]||a.partner_type||'未分类')+'</span></div>'+
+        '<div class="small-note">'+esc(a.phone)+' · '+esc(a.wechat||'无微信')+' · '+fmtTime(a.created_at)+' · 码 '+esc(a.code||'—')+'</div>'+
+        '<div class="small-note">'+esc(a.note||'无备注')+'</div></div>'+
+        (a.code?'<button class="btn sm ghost" data-copy="'+esc(a.code)+'">复制码</button>':'')+'</div>').join(''):'<div class="empty">还没有申请。招募页/开发者页提交后会出现在这里。</div>')+'</div>':'';
     const rows=(d.items||[]).map(i=>'<div class="chk" style="cursor:default"><div style="flex:1"><div style="font-size:13px;letter-spacing:.06em">'+esc(i.code)+' <span class="pill'+(i.active?' g':'')+'">'+(i.active?'启用':'停用')+'</span>'+(Number(i.owner_id)>0?' <span class="pill w">子码</span>':'')+'</div>'+
       '<div class="small-note">'+esc(i.note||'无备注')+' · 已使用 '+i.used_count+' 次</div></div>'+
       '<button class="btn sm ghost" data-copy="'+esc(i.code)+'">复制</button><button class="btn sm danger" data-act="del-invite" data-code="'+esc(i.code)+'">删除</button></div>').join('');
     const subNote=admin?'':
       '<div class="card" style="margin-bottom:14px"><div class="section-title">裂变子码</div><p class="small-note">你生成的邀请码带你的渠道前缀（如 CY001-K3）。别人用子码注册，自动成为你的下级，客户和佣金都归属你名下；你的下级还能继续生成子码，层层裂变。</p>'+
       '<div class="acts" style="margin-top:10px"><button class="btn sm ghost" data-act="promo-copy">'+ico('copy',14)+'一键复制推广文案</button><button class="btn sm ghost" data-act="promo-poster">'+ico('download',14)+'生成推广海报</button></div></div>';
+    const calcCard=
+      '<div class="card" style="margin-bottom:14px"><div class="section-title">收益测算 · 按客户实付算，不按毛利</div>'+
+      '<div class="calc-row"><div class="field"><label>业务线</label><select id="calc_line">'+
+        ['算力|5|2.5','海外模型|5|2.5','海外模型走量|3|1.5','裸金属|5|2.5','建站服务|10|5','OPC招商|8|6','公寓出租|20|10','服务器售卖|2|2','训力券|5|2.5']
+        .map(x=>{const [n,a,b]=x.split('|');return '<option value="'+n+'|'+a+'|'+b+'">'+n+'（首月 '+a+'% / 续费 '+b+'%）</option>'}).join('')+
+      '</select></div>'+
+      '<div class="field"><label>单个客户月实付（元）</label><input id="calc_amt" type="number" min="0" step="100" value="2000" inputmode="numeric"></div>'+
+      '<div class="field"><label>客户数</label><input id="calc_n" type="number" min="1" step="1" value="1" inputmode="numeric"></div></div>'+
+      '<div class="card" style="margin-top:12px;background:var(--accent-soft)"><div class="kv"><span>首月佣金合计</span><span class="amt" id="calc_first">¥0</span></div>'+
+      '<div class="kv"><span>续费后每月合计</span><span class="amt" id="calc_renew">¥0</span></div>'+
+      '<div class="kv"><span>客户用满 1 年累计</span><span class="amt" id="calc_year">¥0</span></div></div>'+
+      '<p class="small-note" style="margin-top:10px">按销售额（客户实付）计佣，不是毛利。续费档位自第 2 个月起生效；带教奖 = 新人首单佣金的 25%，单笔最高 100 元，一次性；续费不抽，不扣下级。实际以结算单核账为准。</p></div>';
     $('#main').innerHTML=head('邀请码','Invites · '+(admin?'员工在登录页输入即可开通':'生成你的专属子码，发给想入伙的人'),
       '<button class="btn sm" data-act="new-invite">'+ico('plus',14)+(admin?'生成邀请码':'生成我的子码')+'</button>')+
-      subNote+'<div class="grid" style="gap:8px">'+(rows||'<div class="empty">'+(admin?'暂无邀请码，生成一个发给员工。':'还没有子码，生成一个发给下级。')+'</div>')+'</div>';
+      subNote+appsCard+calcCard+'<div class="grid" style="gap:8px">'+(rows||'<div class="empty">'+(admin?'暂无邀请码，生成一个发给员工。':'还没有子码，生成一个发给下级。')+'</div>')+'</div>';
+    const cl=$('#main').querySelector('#calc_line'),ca=$('#main').querySelector('#calc_amt'),cn=$('#main').querySelector('#calc_n');
+    const calc=()=>{
+      const [n,a,b]=cl.value.split('|'),amt=Math.max(0,Number(ca.value)||0),num=Math.max(1,Number(cn.value)||1);
+      const first=amt*num*(Number(a)/100),renew=amt*num*(Number(b)/100),year=first+renew*11;
+      const fmt=v=>'¥'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+      $('#main').querySelector('#calc_first').textContent=fmt(first);
+      $('#main').querySelector('#calc_renew').textContent=fmt(renew);
+      $('#main').querySelector('#calc_year').textContent=fmt(year);
+    };
+    [cl,ca,cn].forEach(el=>{el.addEventListener('input',calc);el.addEventListener('change',calc)});
+    calc();
     $('#main').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'});
     const myCode=((d.items||[]).find(i=>Number(i.owner_id)>0)||{}).code||((d.items||[])[0]||{}).code||'';
     $('#main').querySelectorAll('[data-act="promo-copy"]').forEach(b=>b.onclick=()=>{
       const txt='AI算力直销，98折开跑🔥\n\n'+
         '客户月花2000（约1030小时），我首月拿60、之后每月拿30，客户一直用我一直拿。\n'+
         '0投入0风险纯提成，手机就能干。还有建站10%、整机售卖、公寓20%这些大单线。\n\n'+
-        '带人也有管道收入：我带你出单，你拿佣金我拿津贴，新势力每挣4块我拿1块。\n\n'+
+        '带人有带教奖：你带的新人出首单，公司另发他首单佣金的25%，最高100元，一次性。\n\n'+
         '注册填我的邀请码：'+(myCode||'（先在邀请码页生成子码）')+'\n'+
-        '工作台注册入口：https://chiyun-ai.pages.dev/console\n\n'+
+        '工作台注册入口：'+location.origin+'/console\n\n'+
         '想了解的私聊我。';
       navigator.clipboard.writeText(txt);b.textContent='文案已复制，去粘贴吧';
     });
@@ -1376,16 +1854,16 @@ function makePoster(code){
   x.fillStyle='#5b8cff';x.fillRect(52,52,616,10);
   x.fillStyle='#5b8cff';x.font='bold 26px sans-serif';x.fillText('炽云AI · 线上推广合伙人',84,140);
   x.fillStyle='#f4f6fb';x.font='bold 46px sans-serif';
-  x.fillText('客户月花 2000',84,230);x.fillText('你首月拿 60',84,292);
+  x.fillText('客户月花 2000',84,230);x.fillText('你首月拿 100',84,292);
   x.font='bold 30px sans-serif';x.fillStyle='#8a93a8';
-  x.fillText('之后每个月再拿 30 · 客户一直用你一直拿',84,346);
+  x.fillText('之后每个月再拿 50 · 客户一直用你一直拿',84,346);
   x.strokeStyle='rgba(255,255,255,.14)';x.beginPath();x.moveTo(84,386);x.lineTo(636,386);x.stroke();
   x.font='22px sans-serif';x.fillStyle='#f4f6fb';
-  const lines=['· 0 投入 0 风险，纯佣金，手机就能干','· 建站单拿 10% · 整机售卖 2%（10万的机器拿2000）','· 公寓 20% / OPC 8%，大单线往上走','· 带人有管道：新势力每挣 4 块，你拿 1 块','· 老合伙人带你上手，教你用 AI 做获客——本事带走'];
+  const lines=['· 0 投入 0 风险，纯佣金，手机就能干','· 建站单拿 10% · 整机售卖 2%（10万的机器拿2000）','· 公寓 20% / OPC 8%，大单线往上走','· 带人有奖：新人首单，公司另发最高100元','· 老合伙人带你上手，教你用 AI 做获客——本事带走'];
   lines.forEach((t,i)=>x.fillText(t,84,436+i*44));
   x.fillStyle='#5b8cff';x.font='bold 20px sans-serif';x.fillText('注册填邀请码',84,720);
   x.fillStyle='#f4f6fb';x.font='bold 56px sans-serif';x.fillText(code||'（生成子码后再来）',84,790);
-  x.fillStyle='#8a93a8';x.font='20px sans-serif';x.fillText('注册入口：chiyun-ai.pages.dev/console',84,850);
+  x.fillStyle='#8a93a8';x.font='20px sans-serif';x.fillText('注册入口：'+(location.host||'chiyun-ai.com')+'/console',84,850);
   x.font='16px sans-serif';x.fillText('佣金以客户实付计 · 月结 · 规则以工作台公示为准',84,884);
   const a=document.createElement('a');a.download='chiyun-推广海报-'+(code||'')+'.png';a.href=c.toDataURL('image/png');a.click();
 }
@@ -1394,6 +1872,7 @@ function makePoster(code){
 async function viewSettings(){
   try{
     const d=await api('settings');const s=d.settings;const admin=S.user.role==='admin';
+    const pa=await api('payout/account').catch(()=>({account:{}}));const acct=pa.account||{};
     $('#main').innerHTML=head('设置','Settings · 通知与资料导入',
       '<button class="btn sm" id="installBtn">'+ico('install',14)+'安装到手机</button>')+
       '<div class="grid g2">'+
@@ -1411,14 +1890,28 @@ async function viewSettings(){
       '<div class="card spot"><div class="section-title">手机使用</div>'+
       '<div class="txt small">iPhone：Safari 打开 → 分享 → 添加到主屏幕。<br>安卓：Chrome 菜单 → 添加到主屏幕 / 安装应用。</div>'+
       '<div class="small-note" style="margin-top:10px">添加后全屏打开，有独立图标，和 App 一样。</div></div>'+
+      '<div class="card spot"><div class="section-title">收款信息</div>'+
+      '<div class="txt small" style="margin-bottom:10px">用于月度佣金打款；只本人和管理员可见。没填也能结算，但财务要另行收集。</div>'+
+      '<div class="field"><label>收款户名</label><input id="pa_name" value="'+esc(acct.payout_name||'')+'" placeholder="与银行卡/支付宝实名一致"></div>'+
+      '<div class="field"><label>开户行 / 收款渠道</label><input id="pa_bank" value="'+esc(acct.payout_bank||'')+'" placeholder="如 招商银行深圳分行 / 支付宝"></div>'+
+      '<div class="field"><label>收款账号</label><input id="pa_acct" value="'+esc(acct.payout_account||'')+'" placeholder="银行卡号 / 支付宝账号"></div>'+
+      '<button class="btn sm ghost" id="paSave" style="margin-top:8px">保存收款信息</button></div>'+
       '<div class="card spot"><div class="section-title">账号</div>'+
       '<div class="txt small">当前账号：'+esc(S.user.username)+'<br>姓名：'+esc(S.user.name)+'<br>角色：'+(S.user.role==='admin'?'管理员':'员工')+'</div></div>'+
+      '<div class="card spot"><div class="section-title">账号安全</div>'+
+      '<div class="txt small">定期改密；忘记密码请联系管理员重置。</div>'+
+      '<button class="btn sm ghost" id="pwBtn" style="margin-top:10px">修改密码</button></div>'+
       '</div>';
     if(admin){
       $('#hookSave').onclick=async()=>{try{await api('settings',{method:'POST',body:{webhook_url:$('#setHook').value.trim()}});alert('已保存')}catch(e){alert(e.message)}};
       if($('#hookTest'))$('#hookTest').onclick=async()=>{try{await api('settings/webhook/test',{method:'POST',body:{}});alert('测试消息已发送')}catch(e){alert(e.message)}};
       $('#seedBtn').onclick=async()=>{try{const r=await api('seed',{method:'POST',body:{}});alert(r.skipped?'资料已是最新':'导入完成：日志 '+r.logs+' 篇、资料 '+r.docs+' 份');go('settings')}catch(e){alert(e.message)}};
     }
+    $('#pwBtn').onclick=()=>passwordForm();
+    $('#paSave').onclick=async()=>{
+      try{await api('payout/account',{method:'POST',body:{payout_name:$('#pa_name').value,payout_bank:$('#pa_bank').value,payout_account:$('#pa_acct').value}});alert('收款信息已保存');}
+      catch(e){alert(e.message)}
+    };
     $('#installBtn').onclick=()=>{
       if(S.installPrompt){S.installPrompt.prompt();S.installPrompt.userChoice.then(()=>{S.installPrompt=null})}
       else alert('iPhone：Safari 分享菜单 → 添加到主屏幕\n安卓：Chrome 菜单 → 安装应用');
@@ -1426,6 +1919,25 @@ async function viewSettings(){
     bindEffects($('#main'));
   }catch(e){$('#main').innerHTML=errBox(e)}
 }
+function passwordForm(){
+  openSheet('<h3>修改密码</h3>'+
+    '<div class="field"><label>旧密码</label><input id="pw_old" type="password" autocomplete="current-password"></div>'+
+    '<div class="field"><label>新密码（至少 8 位）</label><input id="pw_new" type="password" autocomplete="new-password"></div>'+
+    '<div class="field"><label>确认新密码</label><input id="pw_new2" type="password" autocomplete="new-password"></div>'+
+    '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="pw_save">保存</button></div>',
+  sh=>{
+    sh.querySelector('[data-close]').onclick=closeSheet;
+    sh.querySelector('#pw_save').onclick=async()=>{
+      const old=sh.querySelector('#pw_old').value;
+      const nw=sh.querySelector('#pw_new').value;
+      const nw2=sh.querySelector('#pw_new2').value;
+      if(nw.length<8){alert('新密码至少 8 位');return}
+      if(nw!==nw2){alert('两次新密码不一致');return}
+      try{await api('password/change',{method:'POST',body:{old_password:old,new_password:nw}});alert('密码已更新，其他设备已退出');closeSheet()}catch(e){alert(e.message)}
+    };
+  });
+}
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installPrompt=e});
 
 /* ---------- 评论 ---------- */
@@ -1465,11 +1977,13 @@ function bindMain(){
           openSheet('<h3>客户交接（离职继承）</h3>'+
             '<p class="small-note" style="margin-bottom:12px">把 <b>'+esc(fname)+'</b> 名下保护期内的客户整体移交给接手人，后续续费佣金归接手人。已过保护期的客户本来就在公海，不用移。</p>'+
             '<div class="field"><label>接手人</label><select id="ho_to" style="width:100%;height:42px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)">'+all.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'（'+esc(x.username)+'）</option>').join('')+'</select></div>'+
+            '<div class="field"><label>管理员密码（二次确认）</label><input id="ho_pwd" type="password" autocomplete="current-password"></div>'+
             '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="ho_go">确认移交</button></div>',
           sh=>{
             sh.querySelector('[data-close]').onclick=closeSheet;
             sh.querySelector('#ho_go').onclick=async()=>{
-              try{const r=await api('agent-handover',{method:'POST',body:{from_id:fid,to_id:Number(sh.querySelector('#ho_to').value),from_name:fname}});
+              const pwd=sh.querySelector('#ho_pwd').value;if(!pwd){alert('请输入管理员密码');return}
+              try{const r=await api('agent-handover',{method:'POST',body:{from_id:fid,to_id:Number(sh.querySelector('#ho_to').value),from_name:fname,admin_password:pwd}});
                 closeSheet();alert('已移交 '+r.moved+' 名客户给 '+r.to);viewSales('agents')}catch(e){alert(e.message)}
             };
           });
@@ -1481,14 +1995,16 @@ function bindMain(){
           const r=await api('commission/generate',{method:'POST',body:{month}});
           alert('已生成 '+r.generated+' 条预估佣金（'+month+'）。\n客户真实消费在共绩平台，等工作台结算单下来后点「结算单核账」按实数重算。');viewSales('commission');
         }
+        else if(act==='comm-import')commissionImportForm();
+        else if(act==='comm-allocate')commissionAllocateForm();
         else if(act==='comm-reconcile'){
           const month=prompt('核账哪个月？格式 YYYY-MM（填共绩结算单对应的月份）','');
           if(!month)return;
-          const all=(await api('commission')).items.filter(x=>x.month===month&&x.status==='待结算'&&x.biz_line!=='团队提成');
+          const all=(await api('commission')).items.filter(x=>x.month===month&&x.status==='待结算'&&!['团队提成','带教奖'].includes(x.biz_line));
           if(!all.length){alert('该月没有待结算的预估记录，请先「生成月度佣金」');return}
           openSheet('<h3>共绩结算单核账 · '+esc(month)+'</h3>'+
-            '<p class="small-note" style="margin-bottom:12px">客户真实消费全在共绩平台，我们看不到明细——结算单下来后，把<b>当月实际流水</b>填到下面（已预填报备预估数），提交即按实数重算、多退少补。团队提成会按新流水自动重划。</p>'+
-            all.map((x,i)=>'<div class="field"><label>'+esc(x.agent_name)+' · '+esc(x.biz_line)+' · '+esc((x.note||'').replace('（已划拨团队25%）',''))+'</label><input data-fl="'+i+'" inputmode="decimal" value="'+Number(x.gross||0)+'" style="width:100%;height:40px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)"></div>').join('')+
+            '<p class="small-note" style="margin-bottom:12px">客户真实消费全在共绩平台，我们看不到明细——结算单下来后，把<b>当月实际流水</b>填到下面（已预填报备预估数），提交即按实数重算、多退少补。带教奖是一次性支出，不随流水重算。</p>'+
+            all.map((x,i)=>'<div class="field"><label>'+esc(x.agent_name)+' · '+esc(x.biz_line)+' · '+esc(x.note||'')+'</label><input data-fl="'+i+'" inputmode="decimal" value="'+Number(x.gross||0)+'" style="width:100%;height:40px;background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:0 10px;color:var(--ink)"></div>').join('')+
             '<div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn" id="rc_go">按实数重算</button></div>',
           sh=>{
             sh.querySelector('[data-close]').onclick=closeSheet;
@@ -1503,13 +2019,19 @@ function bindMain(){
         else if(act==='comm-settle'){
           const pend=(await api('commission')).items.filter(x=>x.status==='待结算');
           if(!pend.length){alert('没有待结算记录');return}
-          if(!confirm('确认结算 '+pend.length+' 条佣金？结算后状态改为「已结算」。'))return;
-          await api('commission/settle',{method:'POST',body:{ids:pend.map(x=>x.id)}});viewSales('commission');
+          payoutSheet(pend);
+        }
+        else if(act==='comm-payout-export'){
+          const month=prompt('导出哪个月的打款批次？格式 YYYY-MM','');
+          if(!month)return;
+          if(!/^\d{4}-\d{2}$/.test(month)){alert('月份格式应为 YYYY-MM');return}
+          location.href='/api/payout/batch.csv?month='+encodeURIComponent(month);
         }
         else if(act==='edit-log'){const r=await api('logs/'+el.dataset.id);logForm(r.item)}
         else if(act==='new-account')accountForm();
         else if(act==='edit-account'){const r=await api('accounts/'+el.dataset.id);accountForm(r.item)}
         else if(act==='new-customer')customerForm();
+        else if(act==='filter-pending'){S.custPending=!S.custPending;viewCustomers()}
         else if(act==='edit-customer'){const r=await api('customers/'+el.dataset.id);customerForm(r.item)}
         else if(act==='cust-open')openCustomer(el.dataset.id);
         else if(act==='new-todo')todoForm();
@@ -1543,9 +2065,13 @@ function bindMain(){
       }catch(e){alert(e.message)}
     };
   });
+  // 新内容落地后统一淡入一次，切页不再硬跳
+  if(S.paneFade){S.paneFade=false;m.classList.remove('pane-in');void m.offsetWidth;m.classList.add('pane-in')}
 }
 
 boot();
 </script>
 </body>
 </html>
+
+
