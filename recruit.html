@@ -93,6 +93,9 @@ h2{font-size:clamp(24px,3.6vw,34px);font-weight:700;line-height:1.35;margin-bott
 .tbl .ex{color:var(--mut);font-size:12.5px}
 .cardrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
 .card{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));transition:.3s}
+.card{background-image:radial-gradient(340px circle at 104% -12%,rgba(91,140,255,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
+.grid .card:nth-child(2n){background-image:radial-gradient(340px circle at 104% -12%,rgba(56,214,245,.11),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
+.grid .card:nth-child(3n){background-image:radial-gradient(340px circle at 104% -12%,rgba(214,170,90,.10),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
 .card:hover{border-color:rgba(91,140,255,.4);transform:translateY(-3px)}
 .card h3{font-size:16px;margin-bottom:10px}
 .card p{color:var(--mut);font-size:13.5px}

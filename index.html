@@ -375,6 +375,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:13px;color
 .card.store{background:#05070d url(assets/silk.jpg) 88% center/cover no-repeat}
 .card.store:before{opacity:1;background:linear-gradient(90deg,rgba(5,7,13,.99) 0%,rgba(5,7,13,.96) 42%,rgba(5,7,13,.72) 70%,rgba(5,7,13,.28) 100%)}
 .card.store>*{position:relative;z-index:1}
+/* 战略合作大卡：一张机房、一张丝绸，光从角落透进来，正文区域保持暗 */
+.pt .card{background-size:cover;background-repeat:no-repeat;background-position:100% 100%;overflow:hidden}
+.pt .card>*{position:relative;z-index:1}
+.pt .ph-dc{background-image:radial-gradient(150% 128% at 108% 118%,rgba(5,7,13,0) 0%,rgba(5,7,13,.55) 26%,rgba(5,7,13,.93) 52%,rgba(5,7,13,.99) 72%),url(assets/hero-dc.jpg)}
+.pt .ph-silk{background-image:radial-gradient(150% 128% at 108% 118%,rgba(5,7,13,.04) 0%,rgba(5,7,13,.62) 26%,rgba(5,7,13,.94) 52%,rgba(5,7,13,.99) 72%),url(assets/silk.jpg)}
 .store-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
 .store-tags{display:flex;gap:8px;flex-wrap:wrap}
 .store-tags span{font-family:var(--mono);font-size:12px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
@@ -713,7 +718,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
     <div class="kicker rv">05 — Partners</div>
     <h2 class="h2 rv d1">战略合作，<span class="dim">供给无忧。</span></h2>
     <div class="pt">
-      <div class="card rv">
+      <div class="card rv ph-dc">
         <div class="lv">CORE PARTNER</div>
         <h3>共绩科技 ·「算了么」</h3>
         <ul>
@@ -724,7 +729,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
         </ul>
         <div class="seal"><i></i>已签署合作协议 · 2026.10</div>
       </div>
-      <div class="card rv d1">
+      <div class="card rv d1 ph-silk">
         <div class="lv">GLOBAL MODELS</div>
         <h3>国际模型 · 企业渠道</h3>
         <ul>
