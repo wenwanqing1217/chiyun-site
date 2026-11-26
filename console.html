@@ -653,7 +653,7 @@ const HINTS={
  files:'这页回答：共享文件在哪。上传/下载/外链集中管理，可标记仅内部或公开给合伙人。',
  news:'这页回答：公司最近通知了什么。公告置顶优先，可回看历史。',
  members:'这页回答：团队有谁、权限是什么。开通账号、重置密码、调整角色与分成，仅管理员。',
- invites:'这页回答：怎么带人、带人能挣多少。生成子码、复制文案、生成海报，并用下方测算器算清收益。',
+ invites:'这页回答：怎么带人、带人能挣多少。你的专属码固定不变、一人一码，谁用谁挂你名下；复制发给想入伙的人，再用下方测算器算清收益。',
  settings:'这页回答：工作台怎么配。工作台名称、通知 webhook、平台入口配置；敏感项仅管理员可改。'
 };
 function head(title,sub,actions){
@@ -1780,11 +1780,11 @@ async function viewInvites(){
         '<div class="small-note">'+esc(a.phone)+' · '+esc(a.wechat||'无微信')+' · '+fmtTime(a.created_at)+' · 码 '+esc(a.code||'—')+'</div>'+
         '<div class="small-note">'+esc(a.note||'无备注')+'</div></div>'+
         (a.code?'<button class="btn sm ghost" data-copy="'+esc(a.code)+'">复制码</button>':'')+'</div>').join(''):'<div class="empty">还没有申请。招募页/开发者页提交后会出现在这里。</div>')+'</div>':'';
-    const rows=(d.items||[]).map(i=>'<div class="chk" style="cursor:default"><div style="flex:1"><div style="font-size:13px;letter-spacing:.06em">'+esc(i.code)+' <span class="pill'+(i.active?' g':'')+'">'+(i.active?'启用':'停用')+'</span>'+(Number(i.owner_id)>0?' <span class="pill w">子码</span>':'')+'</div>'+
+    const rows=(d.items||[]).map(i=>'<div class="chk" style="cursor:default"><div style="flex:1"><div style="font-size:13px;letter-spacing:.06em">'+esc(i.code)+' <span class="pill'+(i.active?' g':'')+'">'+(i.active?'启用':'停用')+'</span>'+(Number(i.owner_id)>0?' <span class="pill w">个人码</span>':'')+'</div>'+
       '<div class="small-note">'+esc(i.note||'无备注')+' · 已使用 '+i.used_count+' 次</div></div>'+
       '<button class="btn sm ghost" data-copy="'+esc(i.code)+'">复制</button><button class="btn sm danger" data-act="del-invite" data-code="'+esc(i.code)+'">删除</button></div>').join('');
     const subNote=admin?'':
-      '<div class="card" style="margin-bottom:14px"><div class="section-title">裂变子码</div><p class="small-note">你生成的邀请码带你的渠道前缀（如 CY001-K3）。别人用子码注册，自动成为你的下级，客户和佣金都归属你名下；你的下级还能继续生成子码，层层裂变。</p>'+
+      '<div class="card" style="margin-bottom:14px"><div class="section-title">我的专属邀请码</div><p class="small-note">一人一码：你的码固定不变（CY + 你的团队编号，如 CY001-03）。谁用你的码注册，就挂在你的名下，客户与佣金归属你；你的下级也有他们自己的码，继续往下裂变。码不共用，所以"谁裂变了几个人"能精确对上。</p>'+
       '<div class="acts" style="margin-top:10px"><button class="btn sm ghost" data-act="promo-copy">'+ico('copy',14)+'一键复制推广文案</button><button class="btn sm ghost" data-act="promo-poster">'+ico('download',14)+'生成推广海报</button></div></div>';
     const calcCard=
       '<div class="card" style="margin-bottom:14px"><div class="section-title">收益测算 · 按客户实付算，不按毛利</div>'+
@@ -1798,9 +1798,9 @@ async function viewInvites(){
       '<div class="kv"><span>续费后每月合计</span><span class="amt" id="calc_renew">¥0</span></div>'+
       '<div class="kv"><span>客户用满 1 年累计</span><span class="amt" id="calc_year">¥0</span></div></div>'+
       '<p class="small-note" style="margin-top:10px">按销售额（客户实付）计佣，不是毛利。续费档位自第 2 个月起生效；带教奖 = 新人首单佣金的 25%，单笔最高 100 元，一次性；续费不抽，不扣下级。实际以结算单核账为准。</p></div>';
-    $('#main').innerHTML=head('邀请码','Invites · '+(admin?'员工在登录页输入即可开通':'生成你的专属子码，发给想入伙的人'),
-      '<button class="btn sm" data-act="new-invite">'+ico('plus',14)+(admin?'生成邀请码':'生成我的子码')+'</button>')+
-      subNote+appsCard+calcCard+'<div class="grid" style="gap:8px">'+(rows||'<div class="empty">'+(admin?'暂无邀请码，生成一个发给员工。':'还没有子码，生成一个发给下级。')+'</div>')+'</div>';
+    $('#main').innerHTML=head('邀请码','Invites · '+(admin?'你的专属码固定不变，谁用谁挂你名下':'你的专属码固定不变，发给想入伙的人'),
+      '<button class="btn sm" data-act="new-invite">'+ico('key',14)+'获取我的专属码</button>')+
+      subNote+appsCard+calcCard+'<div class="grid" style="gap:8px">'+(rows||'<div class="empty">'+'还没有专属码，点右上角「获取我的专属码」。'+'</div>')+'</div>';
     const cl=$('#main').querySelector('#calc_line'),ca=$('#main').querySelector('#calc_amt'),cn=$('#main').querySelector('#calc_n');
     const calc=()=>{
       const [n,a,b]=cl.value.split('|'),amt=Math.max(0,Number(ca.value)||0),num=Math.max(1,Number(cn.value)||1);

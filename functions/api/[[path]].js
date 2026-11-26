@@ -1413,31 +1413,35 @@ export async function onRequest(context) {
       const b = await request.json().catch(() => ({}));
       let code = '';
       let ownerId = 0;
-      if (isAdmin(user)) {
-        // 总码只有 4 位 16 进制（6.5 万种），批量发码时撞码不是小概率事件；先查重再插入
-        for (let i = 0; i < 8; i++) {
-          const cand = 'CY' + randHex(2).toUpperCase() + randHex(2).toUpperCase();
-          const ex = await env.DB.prepare(`SELECT code FROM invites WHERE code = ?`).bind(cand).first();
-          if (!ex) { code = cand; break; }
-        }
-        if (!code) return fail('邀请码生成失败，请重试');
-      } else {
-        // 成员子码：渠道号前缀（如 CY001）+ 随机两位，可无限裂变
-        const prefix = (user.channel_code || 'CY' + String(user.id).padStart(3, '0')).toUpperCase();
-        for (let i = 0; i < 5; i++) {
-          const cand = prefix + '-' + randHex(2).toUpperCase();
-          const ex = await env.DB.prepare(`SELECT code FROM invites WHERE code = ?`).bind(cand).first();
-          if (!ex) { code = cand; break; }
-        }
-        if (!code) return fail('子码生成失败，请重试');
-        ownerId = user.id;
+
+      // ===== 一人一码 =====
+      // 裂变要能对上账：每个人固定一个专属码（CY + 团队编号，如 CY001、CY001-03），
+      // 谁用这个码注册，人就挂在码主名下，码主裂变了几个人可以精确统计。
+      // 之前每次点「生成」都新建一把随机码，同一个人手里一堆码，事后分不清来源。
+      const personalCode = async (u) => {
+        const tn = String(u.team_no || '').trim();
+        if (tn) return ('CY' + tn).toUpperCase();                       // 001 → CY001，001-03 → CY001-03
+        if (u.channel_code) return String(u.channel_code).toUpperCase();
+        // 管理员没有团队号，用 CY+id+C（C=公司）：避免和合伙人团队号 001/009 撞车
+        return ('CY' + String(u.id).padStart(3, '0') + '-C').toUpperCase(); // → CY009-C
+      };
+
+      ownerId = Number(user.id);
+      let want = await personalCode(user);
+      // 专属码被占（老数据同名）时只在末尾加随机两位，不影响归属
+      for (let i = 0; i < 6; i++) {
+        const ex = await env.DB.prepare(`SELECT code, owner_id FROM invites WHERE code = ?`).bind(want).first();
+        if (!ex) { code = want; break; }
+        if (Number(ex.owner_id) === Number(user.id)) return ok({ code: want, owner_id: user.id, reused: true }); // 已经是自己的专属码，直接复用
+        want = await personalCode(user) + '-' + randHex(2).toUpperCase();
       }
+      if (!code) return fail('邀请码生成失败，请重试');
       // 子码继承主人的合伙人类型；管理员发总码默认流量型，可显式传 partner_type
       const invType = isAdmin(user)
         ? (['traffic', 'industry', 'resource', 'developer'].includes(clean(b.partner_type, 16)) ? clean(b.partner_type, 16) : 'traffic')
         : (['traffic', 'industry', 'resource', 'developer'].includes(user.partner_type) ? user.partner_type : 'traffic');
       await env.DB.prepare(`INSERT INTO invites (code, note, owner_id, partner_type) VALUES (?, ?, ?, ?)`)
-        .bind(code, clean(b.note, 64) || (ownerId ? '成员 ' + user.name + ' 的裂变子码' : ''), ownerId, invType).run();
+        .bind(code, clean(b.note, 64) || (user.name + ' 的专属邀请码（一人一码）'), ownerId, invType).run();
       return ok({ code, owner_id: ownerId });
     }
     if (seg[0] === 'invites' && seg.length === 2 && method === 'DELETE') {

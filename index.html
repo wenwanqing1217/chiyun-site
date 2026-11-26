@@ -368,6 +368,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:13px;color
 .card.chip{background:#05070d url(assets/chip.jpg) right center/cover no-repeat}
 .card.chip:before{opacity:1;background:linear-gradient(90deg,rgba(6,8,15,.97) 0%,rgba(6,8,15,.88) 48%,rgba(6,8,15,.35) 100%)}
 .card.chip>*{position:relative;z-index:1}
+/* 业务卡片视觉：一张 PCB、一张机房、一张丝绸抽象，同一套暗部与描边，避免全站同一张图 */
+.card.dc{background:#05070d url(assets/hero-dc.jpg) right bottom/cover no-repeat}
+.card.dc:before{opacity:1;background:linear-gradient(172deg,rgba(5,7,13,.985) 0%,rgba(5,7,13,.95) 38%,rgba(5,7,13,.68) 72%,rgba(5,7,13,.42) 100%)}
+.card.dc>*{position:relative;z-index:1}
+.card.store{background:#05070d url(assets/silk.jpg) 88% center/cover no-repeat}
+.card.store:before{opacity:1;background:linear-gradient(90deg,rgba(5,7,13,.99) 0%,rgba(5,7,13,.96) 42%,rgba(5,7,13,.72) 70%,rgba(5,7,13,.28) 100%)}
+.card.store>*{position:relative;z-index:1}
+.store-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.store-tags{display:flex;gap:8px;flex-wrap:wrap}
+.store-tags span{font-family:var(--mono);font-size:12px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+/* 工具卡：不用图，用一层顶部柔光区分，蓝 / 青 / 金 */
+.card.small{background:radial-gradient(240px circle at 88% 0%,rgba(91,140,255,.13),transparent 68%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(91,140,255,.03))}
+.card.small.t2{background:radial-gradient(240px circle at 88% 0%,rgba(56,214,245,.13),transparent 68%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(91,140,255,.03))}
+.card.small.t3{background:radial-gradient(240px circle at 88% 0%,rgba(214,170,90,.12),transparent 68%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(91,140,255,.03))}
 .num b{background:linear-gradient(180deg,#fff 30%,#8fa6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num b sup{-webkit-text-fill-color:var(--ink-3)}
 .final{background:none}
@@ -512,7 +526,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
     <div>
       <div class="badge rv"><em>NEW</em>2026.11 报价已更新 · 22 款 GPU · 23 个大模型</div>
       <h1 class="rv d1"><span class="line1">让算力</span><span class="gt">像水电一样简单</span></h1>
-      <p class="rv d2">炽云AI 以 GPU 算力底座为核心，集算力服务、AI 工具与企业孵化于一体。算力、办公、落地，一站式解决——助力团队轻装起步。</p>
+      <p class="rv d2">炽云AI 以 GPU 算力底座为核心，集算力服务、AI 工具与企业孵化于一体。算力、办公、落地在同一块园区里解决。</p>
       <div class="cta rv d3">
         <a href="#pricing" class="btn btn-w">查看算力价格<svg class="i"><use href="#arrow"/></svg></a>
         <a href="#space" class="btn btn-o">预约参观孵化器</a>
@@ -550,7 +564,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
       <div class="kicker">LIVE — 实时入驻</div>
       <div class="meta"><span>数据每 60 秒更新</span><b>真实后台</b></div>
     </div>
-    <h2 class="h2 rv d1" style="font-size:clamp(28px,3.4vw,44px);margin-top:18px">不是画饼，<span class="dim">是正在发生。</span></h2>
+    <h2 class="h2 rv d1" style="font-size:clamp(28px,3.4vw,44px);margin-top:18px">已经入驻的人，<span class="dim">数字实时更新。</span></h2>
     <div class="liveband rv d2">
       <div><b id="lvPartners">—</b><small>已入驻合伙人</small></div>
       <div><b id="lvDevelopers">—</b><small>已入驻开发者</small></div>
@@ -601,14 +615,14 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
   <div class="wrap">
     <div class="kicker rv">02 — Business</div>
     <h2 class="h2 rv d1">一套算力底座，<br><span class="dim">三层生意闭环。</span></h2>
-    <p class="lede rv d2">从开箱即用的 AI 工具，到按卡按时的算力包，再到面向创业公司的弹性 GPU——注册一次，三层通用。</p>
+    <p class="lede rv d2">中小商家用 AI 工具，短视频与生图团队用算力包，创业团队用弹性 GPU——同一套账号、同一套计费。</p>
 
     <div class="bento">
-      <div class="card span3 rv">
+      <div class="card span3 rv dc">
         <div class="lv">L2 · GPU PACK</div>
         <h3>算力包 · AI 视频算力租赁</h3>
         <div class="who">面向 AI 短视频作坊、AI 生图电商</div>
-        <p>算力租赁与 AI 视频工具打包交付。按时按卡、开机计费、关机停费，不为闲置付一分钱。</p>
+        <p>算力与 AI 视频工具一起交付。按卡按时计费，关机停费，闲置不计费。</p>
         <div class="big-price"><b>1.94</b><span>元 / 卡·时 起 · RTX 4090</span></div>
         <div class="feat">
           <div><svg class="i"><use href="#check"/></svg>预装 SD / ComfyUI / 视频模型</div>
@@ -631,14 +645,19 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
           <div><svg class="i"><use href="#check"/></svg>训力券可抵扣*</div>
         </div>
       </div>
-      <div class="card span6 rv" style="padding-bottom:36px">
-        <div class="lv">L1 · AI STORE</div>
-        <h3>AI 工具超市</h3>
-        <div class="who" style="margin-bottom:0">面向传统中小商家 · 订阅 + 按次调用 · 开通即用</div>
+      <div class="card span6 rv store" style="padding-bottom:36px">
+        <div class="store-row">
+          <div>
+            <div class="lv">L1 · AI STORE</div>
+            <h3>AI 工具超市</h3>
+            <div class="who" style="margin-bottom:0">面向传统中小商家 · 订阅或按次调用 · 不用自建环境</div>
+          </div>
+          <div class="store-tags"><span>AI 绘图</span><span>数字人</span><span>文档解析</span></div>
+        </div>
       </div>
       <div class="card small span2 rv"><div class="tool-ic"><svg class="i"><use href="#image"/></svg></div><h3>AI 绘图</h3><p>电商主图、海报、设计稿，文生图与图生图一站出稿。</p></div>
-      <div class="card small span2 rv d1"><div class="tool-ic"><svg class="i"><use href="#user"/></svg></div><h3>数字人</h3><p>口播数字人与 IP 形象视频，低成本批量产出内容。</p></div>
-      <div class="card small span2 rv d2"><div class="tool-ic"><svg class="i"><use href="#file"/></svg></div><h3>文档解析</h3><p>合同、票据、表格智能识别提取，告别人工录入。</p></div>
+      <div class="card small span2 rv d1 t2"><div class="tool-ic"><svg class="i"><use href="#user"/></svg></div><h3>数字人</h3><p>口播数字人与 IP 形象视频，低成本批量产出内容。</p></div>
+      <div class="card small span2 rv d2 t3"><div class="tool-ic"><svg class="i"><use href="#file"/></svg></div><h3>文档解析</h3><p>合同、票据、表格智能识别提取，告别人工录入。</p></div>
       <div class="card span6 rv">
         <div class="base">
           <div><div class="lv">FOUNDATION</div><h3 style="margin-bottom:0">统一算力底座</h3></div>
