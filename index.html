@@ -274,9 +274,9 @@ header.s{background:rgba(5,7,13,.72);backdrop-filter:saturate(160%) blur(18px);-
 .step h3{font-size:26px;font-weight:500;margin:14px 0 14px}
 .step p{color:var(--ink-2);font-size:15px;line-height:1.8}
 /* 每个阶段配一条底片，避免三列全空 */
-.road .step:after{content:"";display:block;margin-top:26px;height:98px;border-radius:12px;border:1px solid var(--line);background:url(assets/art/a03.jpg) center/cover no-repeat;opacity:.72;filter:saturate(.85)}
-.road .step:nth-child(2):after{background-image:url(assets/art/a05.jpg)}
-.road .step:nth-child(3):after{background-image:url(assets/art/a07.jpg)}
+.road .step:after{content:"";display:block;margin-top:26px;height:98px;border-radius:12px;border:1px solid var(--line);background:url(assets/covers/a03.jpg) center/cover no-repeat;opacity:.72;filter:saturate(.85)}
+.road .step:nth-child(2):after{background-image:url(assets/covers/a05.jpg)}
+.road .step:nth-child(3):after{background-image:url(assets/covers/a07.jpg)}
 
 /* closing zone: 08 + 09 共用一张丝绸底 + 同一套标尺 */
 .closing{position:relative;isolation:isolate;overflow:hidden;background:url(assets/silk.jpg) center 22%/cover no-repeat}
@@ -381,31 +381,24 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:13px;color
 .console-in{background:linear-gradient(160deg,rgba(18,24,44,.72),rgba(8,11,22,.82));backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(91,140,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.6)}
 .card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 35%,transparent 70%,rgba(91,140,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.card.chip{background:#05070d url(assets/chip.jpg) right center/cover no-repeat}
-.card.chip:before{opacity:1;background:linear-gradient(90deg,rgba(6,8,15,.98) 0%,rgba(6,8,15,.94) 44%,rgba(6,8,15,.72) 72%,rgba(6,8,15,.42) 100%)}
-.card.chip>*{position:relative;z-index:1}
-/* 业务卡片视觉：一张 PCB、一张机房、一张丝绸抽象，同一套暗部与描边，避免全站同一张图 */
-.card.dc{background:#05070d url(assets/hero-dc.jpg) right bottom/cover no-repeat}
-.card.dc:before{opacity:1;background:linear-gradient(172deg,rgba(5,7,13,.985) 0%,rgba(5,7,13,.95) 38%,rgba(5,7,13,.68) 72%,rgba(5,7,13,.42) 100%)}
-.card.dc>*{position:relative;z-index:1}
-.card.store{background:#05070d url(assets/silk.jpg) 88% center/cover no-repeat}
-.card.store:before{opacity:1;background:linear-gradient(90deg,rgba(5,7,13,.99) 0%,rgba(5,7,13,.96) 42%,rgba(5,7,13,.72) 70%,rgba(5,7,13,.28) 100%)}
-.card.store>*{position:relative;z-index:1}
-/* 战略合作大卡：一张机房、一张丝绸，光从角落透进来，正文区域保持暗 */
-.pt .card{background-size:cover;background-repeat:no-repeat;background-position:100% 100%;overflow:hidden}
-.pt .card>*{position:relative;z-index:1}
-.pt .ph-dc{background-image:radial-gradient(150% 128% at 108% 118%,rgba(5,7,13,0) 0%,rgba(5,7,13,.55) 26%,rgba(5,7,13,.93) 52%,rgba(5,7,13,.99) 72%),url(assets/covers/c15.jpg)}
-.pt .ph-silk{background-image:radial-gradient(150% 128% at 108% 118%,rgba(5,7,13,.04) 0%,rgba(5,7,13,.62) 26%,rgba(5,7,13,.94) 52%,rgba(5,7,13,.99) 72%),url(assets/covers/c16.jpg)}
-.store-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+/* ===== 统一卡片系统：照片封面在上，实底正文在下（首页与子页同一套，所有卡都有底片） ===== */
+.card{padding:172px 32px 42px;background-color:#0a0e18;background-repeat:no-repeat;background-position:center top;background-size:100% 156px;overflow:hidden}
+.card>*{position:relative;z-index:1}
+.cv1{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c01.jpg)}
+.cv2{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c02.jpg)}
+.cv3{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c03.jpg)}
+.cv4{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c04.jpg)}
+.cv5{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c05.jpg)}
+.cv6{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c06.jpg)}
+.cv7{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c07.jpg)}
+.cv8{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c08.jpg)}
+.cv9{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 96px,rgba(10,14,24,.6) 128px,#0a0e18 154px),url(assets/covers/c09.jpg)}
+.card.small{padding:172px 26px 34px;text-align:center}
+.card.small .tool-ic{margin-left:auto;margin-right:auto}
+.store-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .store-tags{display:flex;gap:8px;flex-wrap:wrap}
 .store-tags span{font-family:var(--mono);font-size:12px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
-/* 工具小卡：整幅底片（和底座卡同款），图标与文字居中 */
-.card.small{background-repeat:no-repeat;background-size:cover;background-position:center;text-align:center}
-.card.small{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/art/a02.jpg)}
-.card.small.t2{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/art/a06.jpg)}
-.card.small.t3{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/art/a01.jpg)}
-.card.small .tool-ic{margin-left:auto;margin-right:auto}
-.card.small>*{position:relative;z-index:1}
+.pt .card{padding:172px 34px 42px}
 .num b{background:linear-gradient(180deg,#fff 30%,#8fa6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num b sup{-webkit-text-fill-color:var(--ink-3)}
 .final{background:none}
@@ -642,7 +635,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
     <p class="lede rv d2">中小商家用 AI 工具，短视频与生图团队用算力包，创业团队用弹性 GPU——同一套账号、同一套计费。</p>
 
     <div class="bento">
-      <div class="card span3 rv dc">
+      <div class="card span3 rv cv1">
         <div class="lv">L2 · GPU PACK</div>
         <h3>算力包 · AI 视频算力租赁</h3>
         <div class="who">面向 AI 短视频作坊、AI 生图电商</div>
@@ -655,7 +648,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
           <div><svg class="i"><use href="#check"/></svg>7×24 本地真人响应</div>
         </div>
       </div>
-      <div class="card span3 rv d1 chip">
+      <div class="card span3 rv d1 cv2">
         <div class="lv">L3 · NEOCLOUD</div>
         <h3>弹性 GPU · NeoCloud</h3>
         <div class="who">面向大模型微调、推理与 AIGC 创业团队</div>
@@ -669,7 +662,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
           <div><svg class="i"><use href="#check"/></svg>训力券可抵扣*</div>
         </div>
       </div>
-      <div class="card span6 rv store" style="padding-bottom:36px">
+      <div class="card span6 rv cv3">
         <div class="store-row">
           <div>
             <div class="lv">L1 · AI STORE</div>
@@ -679,10 +672,10 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
           <div class="store-tags"><span>AI 绘图</span><span>数字人</span><span>文档解析</span></div>
         </div>
       </div>
-      <div class="card small span2 rv"><div class="tool-ic"><svg class="i"><use href="#image"/></svg></div><h3>AI 绘图</h3><p>电商主图、海报、设计稿，文生图与图生图一站出稿。</p></div>
-      <div class="card small span2 rv d1 t2"><div class="tool-ic"><svg class="i"><use href="#user"/></svg></div><h3>数字人</h3><p>口播数字人与 IP 形象视频，低成本批量产出内容。</p></div>
-      <div class="card small span2 rv d2 t3"><div class="tool-ic"><svg class="i"><use href="#file"/></svg></div><h3>文档解析</h3><p>合同、票据、表格智能识别提取，告别人工录入。</p></div>
-      <div class="card span6 rv base-bg">
+      <div class="card small span2 rv cv4"><div class="tool-ic"><svg class="i"><use href="#image"/></svg></div><h3>AI 绘图</h3><p>电商主图、海报、设计稿，文生图与图生图一站出稿。</p></div>
+      <div class="card small span2 rv d1 cv5"><div class="tool-ic"><svg class="i"><use href="#user"/></svg></div><h3>数字人</h3><p>口播数字人与 IP 形象视频，低成本批量产出内容。</p></div>
+      <div class="card small span2 rv d2 cv6"><div class="tool-ic"><svg class="i"><use href="#file"/></svg></div><h3>文档解析</h3><p>合同、票据、表格智能识别提取，告别人工录入。</p></div>
+      <div class="card span6 rv cv7">
         <div class="base">
           <div><div class="lv">FOUNDATION</div><h3 style="margin-bottom:0">统一算力底座</h3></div>
           <div class="chips"><span>GPU 集群</span><span>统一调度平台</span><span>API 网关</span><span>鉴权 · 限流 · 计量</span><span>统一计费账户</span><span>统一用户体系</span></div>
@@ -737,7 +730,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
     <div class="kicker rv">05 — Partners</div>
     <h2 class="h2 rv d1">战略合作，<span class="dim">供给无忧。</span></h2>
     <div class="pt">
-      <div class="card rv ph-dc">
+      <div class="card rv cv8">
         <div class="lv">CORE PARTNER</div>
         <h3>共绩科技 ·「算了么」</h3>
         <ul>
@@ -748,7 +741,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
         </ul>
         <div class="seal"><i></i>已签署合作协议 · 2026.10</div>
       </div>
-      <div class="card rv d1 ph-silk">
+      <div class="card rv d1 cv9">
         <div class="lv">GLOBAL MODELS</div>
         <h3>国际模型 · 企业渠道</h3>
         <ul>
