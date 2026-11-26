@@ -390,11 +390,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:13px;color
 .store-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
 .store-tags{display:flex;gap:8px;flex-wrap:wrap}
 .store-tags span{font-family:var(--mono);font-size:12px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
-/* 工具小卡：底部一条不同底片，文字在上半区，互不打扰 */
-.card.small{padding-bottom:98px;background-repeat:no-repeat}
-.card.small{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/chip.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
-.card.small.t2{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/silk.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
-.card.small.t3{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/hero-dc.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
+/* 工具小卡：整幅底片（和底座卡同款），图标与文字居中 */
+.card.small{background-repeat:no-repeat;background-size:cover;background-position:center;text-align:center}
+.card.small{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/chip.jpg)}
+.card.small.t2{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/silk.jpg)}
+.card.small.t3{background-image:linear-gradient(180deg,rgba(8,11,19,.95) 0%,rgba(8,11,19,.9) 46%,rgba(8,11,19,.93) 100%),url(assets/hero-dc.jpg)}
+.card.small .tool-ic{margin-left:auto;margin-right:auto}
 .card.small>*{position:relative;z-index:1}
 .num b{background:linear-gradient(180deg,#fff 30%,#8fa6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num b sup{-webkit-text-fill-color:var(--ink-3)}

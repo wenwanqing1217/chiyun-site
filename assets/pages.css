@@ -58,11 +58,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));transition:.25s}
-/* 每张卡都有底片：右上角透一张图，四张轮转；压暗到只留质感，正文不受影响 */
-.card{background-image:radial-gradient(88% 80% at 104% 108%,rgba(5,7,13,0) 0%,rgba(5,7,13,.6) 30%,rgba(5,7,13,.94) 56%,rgba(5,7,13,.99) 74%),url(chip.jpg);background-size:cover;background-position:right bottom;background-repeat:no-repeat}
-.grid>.card:nth-child(2n){background-image:radial-gradient(88% 80% at 104% 108%,rgba(5,7,13,0) 0%,rgba(5,7,13,.6) 30%,rgba(5,7,13,.94) 56%,rgba(5,7,13,.99) 74%),url(silk.jpg)}
-.grid>.card:nth-child(3n){background-image:radial-gradient(88% 80% at 104% 108%,rgba(5,7,13,0) 0%,rgba(5,7,13,.6) 30%,rgba(5,7,13,.94) 56%,rgba(5,7,13,.99) 74%),url(hero-dc.jpg)}
-.grid>.card:nth-child(4n){background-image:radial-gradient(88% 80% at 104% 108%,rgba(5,7,13,0) 0%,rgba(5,7,13,.6) 30%,rgba(5,7,13,.94) 56%,rgba(5,7,13,.99) 74%),url(space-2.jpg)}
+/* 每张卡都是整幅底片 + 压暗（和首页底座卡同一套），四张图轮转，不再有黑卡 */
+.card{background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(chip.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
+.grid>.card:nth-child(2n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(silk.jpg)}
+.grid>.card:nth-child(3n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(hero-dc.jpg)}
+.grid>.card:nth-child(4n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(space-2.jpg)}
+/* 数字型卡（大百分比/大数）内容居中，视觉重心才落得住 */
+.card.center{text-align:center}
+.card.center .num{justify-content:center}
 .card:hover{border-color:rgba(91,140,255,.35);transform:translateY(-2px)}
 .card p{color:var(--ink2);font-size:13.5px;line-height:1.8}
 .card .meta{font-size:12px;color:var(--ink3);margin-top:10px}
