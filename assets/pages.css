@@ -58,11 +58,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));transition:.25s}
-/* 每张卡都是整幅底片 + 压暗（和首页底座卡同一套），四张图轮转，不再有黑卡 */
-.card{background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(chip.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
-.grid>.card:nth-child(2n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(silk.jpg)}
-.grid>.card:nth-child(3n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(hero-dc.jpg)}
-.grid>.card:nth-child(4n){background-image:linear-gradient(180deg,rgba(8,11,19,.9) 0%,rgba(8,11,19,.84) 46%,rgba(8,11,19,.88) 100%),url(space-2.jpg)}
+/* 卡片 = 顶部封面图 + 下方实底正文：图看得清，字不被压 */
+.card{border:1px solid var(--line);border-radius:14px;padding:170px 24px 24px;background-color:#0a0e18;background-repeat:no-repeat;background-position:center top;background-size:100% 154px;overflow:hidden;transition:.25s}
+.card{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(chip.jpg)}
+.grid>.card:nth-child(2n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(silk.jpg)}
+.grid>.card:nth-child(3n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(hero-dc.jpg)}
+.grid>.card:nth-child(4n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(space-2.jpg)}
 /* 数字型卡（大百分比/大数）内容居中，视觉重心才落得住 */
 .card.center{text-align:center}
 .card.center .num{justify-content:center}
@@ -75,8 +76,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
-.step{border:1px solid var(--line);border-radius:12px;padding:18px;background:rgba(255,255,255,.02);position:relative}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:12px;counter-reset:step}
+.step{border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;background-color:#0a0e18;background-repeat:no-repeat;background-size:cover;background-position:right bottom}
+.step{background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(chip.jpg)}
+.steps>.step:nth-child(2n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(silk.jpg)}
+.steps>.step:nth-child(3n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(hero-dc.jpg)}
+.steps>.step:nth-child(4n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(space-2.jpg)}
+.step>*{position:relative;z-index:1}
 .step:before{counter-increment:step;content:"0" counter(step);font-size:11px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px}
 .step h4{font-size:14px;margin-bottom:4px}
 .step p{font-size:12.5px;color:var(--ink2);line-height:1.7}
@@ -102,6 +108,8 @@ tr:hover td{background:rgba(91,140,255,.04)}
 .note{border:1px solid rgba(91,140,255,.35);border-radius:12px;padding:18px 20px;background:linear-gradient(180deg,rgba(91,140,255,.06),transparent);margin-top:18px}
 .note p{font-size:13px;color:var(--ink2);line-height:1.8}
 .note b{color:var(--ink)}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;color:#cfe0ff;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.22);border-radius:6px;padding:1.5px 7px;white-space:nowrap}
+.note code{white-space:normal;word-break:break-all}
 
 /* form */
 .form{border:1px solid rgba(91,140,255,.3);border-radius:16px;padding:26px;background:linear-gradient(180deg,rgba(91,140,255,.06),rgba(255,255,255,.01));max-width:620px;margin-top:28px}
