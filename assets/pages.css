@@ -40,10 +40,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 50% -10%,rgba(91,140,255,.18),transparent 70%);pointer-events:none}
 /* 子页 hero 底片：图从右上角透进来并渐隐，正文区保持干净；四张图按页面分配，不重复同一张 */
 .hero-tex{position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:right top;background-size:cover;opacity:.34;-webkit-mask-image:radial-gradient(74% 104% at 98% -8%,#000 0%,rgba(0,0,0,.45) 46%,transparent 68%);mask-image:radial-gradient(74% 104% at 98% -8%,#000 0%,rgba(0,0,0,.45) 46%,transparent 68%)}
-.hero-tex.chip{background-image:url(chip.jpg)}
-.hero-tex.silk{background-image:url(silk.jpg)}
-.hero-tex.dc{background-image:url(hero-dc.jpg)}
-.hero-tex.space{background-image:url(space-2.jpg)}
+.hero-tex.chip{background-image:url(covers/c02.jpg)}
+.hero-tex.silk{background-image:url(covers/c05.jpg)}
+.hero-tex.dc{background-image:url(covers/c08.jpg)}
+.hero-tex.space{background-image:url(covers/c11.jpg)}
 .tag{display:inline-block;font-size:11.5px;letter-spacing:.2em;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 16px;margin-bottom:20px;background:rgba(255,255,255,.02)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:99px;font-size:14.5px;font-weight:600;transition:.25s}
@@ -58,13 +58,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));transition:.25s}
-/* 卡片 = 顶部封面图 + 下方实底正文：图看得清，字不被压 */
+/* 卡片 = 顶部封面图 + 下方实底正文：图看得清，字不被压（8 张不同题材轮转，3 列网格上下行不撞） */
 .card{border:1px solid var(--line);border-radius:14px;padding:170px 24px 24px;background-color:#0a0e18;background-repeat:no-repeat;background-position:center top;background-size:100% 154px;overflow:hidden;transition:.25s}
-.card{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(chip.jpg)}
-.grid>.card:nth-child(2n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(silk.jpg)}
-.grid>.card:nth-child(3n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(hero-dc.jpg)}
-.grid>.card:nth-child(4n){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(space-2.jpg)}
-/* 数字型卡（大百分比/大数）内容居中，视觉重心才落得住 */
+.card{background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c01.jpg)}
+.grid>.card:nth-child(2){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c02.jpg)}
+.grid>.card:nth-child(3){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c03.jpg)}
+.grid>.card:nth-child(4){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c07.jpg)}
+.grid>.card:nth-child(5){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c08.jpg)}
+.grid>.card:nth-child(6){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c04.jpg)}
+.grid>.card:nth-child(7){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c05.jpg)}
+.grid>.card:nth-child(8){background-image:linear-gradient(180deg,rgba(10,14,24,0) 0,rgba(10,14,24,0) 92px,rgba(10,14,24,.62) 124px,#0a0e18 150px),url(covers/c06.jpg)}
 .card.center{text-align:center}
 .card.center .num{justify-content:center}
 .card:hover{border-color:rgba(91,140,255,.35);transform:translateY(-2px)}
@@ -78,10 +81,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:12px;counter-reset:step}
 .step{border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;background-color:#0a0e18;background-repeat:no-repeat;background-size:cover;background-position:right bottom}
-.step{background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(chip.jpg)}
-.steps>.step:nth-child(2n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(silk.jpg)}
-.steps>.step:nth-child(3n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(hero-dc.jpg)}
-.steps>.step:nth-child(4n){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(space-2.jpg)}
+.step{background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(covers/c09.jpg)}
+.steps>.step:nth-child(2){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(covers/c10.jpg)}
+.steps>.step:nth-child(3){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(covers/c11.jpg)}
+.steps>.step:nth-child(4){background-image:radial-gradient(124% 116% at 108% 116%,rgba(10,14,24,.06) 0%,rgba(10,14,24,.72) 34%,rgba(10,14,24,.96) 64%),url(covers/c12.jpg)}
 .step>*{position:relative;z-index:1}
 .step:before{counter-increment:step;content:"0" counter(step);font-size:11px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px}
 .step h4{font-size:14px;margin-bottom:4px}
