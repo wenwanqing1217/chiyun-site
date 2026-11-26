@@ -188,7 +188,10 @@ header.s{background:rgba(5,7,13,.72);backdrop-filter:saturate(160%) blur(18px);-
 .tool-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink)}
 .card.small h3{font-size:19px;margin-top:22px}
 .card.small p{font-size:14px}
-.base{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.base{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.base .chips{justify-content:center}
+/* 底座卡：整幅机房底片 + 强压暗，文字居中，成为整段的收口 */
+.card.base-bg{background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.86) 40%,rgba(5,7,13,.9) 100%),url(assets/hero-dc.jpg) center 62%/cover no-repeat}
 .base .chips{display:flex;gap:8px;flex-wrap:wrap}
 .base .chips span{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink-2)}
 .big-price{display:flex;align-items:baseline;gap:10px;margin-top:28px}
@@ -389,9 +392,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:13px;color
 .store-tags span{font-family:var(--mono);font-size:12px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
 /* 工具小卡：底部一条不同底片，文字在上半区，互不打扰 */
 .card.small{padding-bottom:98px;background-repeat:no-repeat}
-.card.small{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/chip.jpg);background-size:100% 100%,100% 96px;background-position:0 0,center bottom}
-.card.small.t2{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/silk.jpg);background-size:100% 100%,100% 96px;background-position:0 0,center bottom}
-.card.small.t3{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/hero-dc.jpg);background-size:100% 100%,100% 96px;background-position:0 0,center bottom}
+.card.small{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/chip.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
+.card.small.t2{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/silk.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
+.card.small.t3{background-image:linear-gradient(180deg,#0a0d16 0%,rgba(10,13,22,.99) 56%,rgba(10,13,22,.62) 72%,rgba(10,13,22,.12) 100%),url(assets/hero-dc.jpg);background-size:100% 100%,100% auto;background-position:0 0,center bottom}
 .card.small>*{position:relative;z-index:1}
 .num b{background:linear-gradient(180deg,#fff 30%,#8fa6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num b sup{-webkit-text-fill-color:var(--ink-3)}
@@ -669,7 +672,7 @@ a.qr:hover{border-color:rgba(232,196,128,.5);transform:translateY(-3px)}
       <div class="card small span2 rv"><div class="tool-ic"><svg class="i"><use href="#image"/></svg></div><h3>AI 绘图</h3><p>电商主图、海报、设计稿，文生图与图生图一站出稿。</p></div>
       <div class="card small span2 rv d1 t2"><div class="tool-ic"><svg class="i"><use href="#user"/></svg></div><h3>数字人</h3><p>口播数字人与 IP 形象视频，低成本批量产出内容。</p></div>
       <div class="card small span2 rv d2 t3"><div class="tool-ic"><svg class="i"><use href="#file"/></svg></div><h3>文档解析</h3><p>合同、票据、表格智能识别提取，告别人工录入。</p></div>
-      <div class="card span6 rv">
+      <div class="card span6 rv base-bg">
         <div class="base">
           <div><div class="lv">FOUNDATION</div><h3 style="margin-bottom:0">统一算力底座</h3></div>
           <div class="chips"><span>GPU 集群</span><span>统一调度平台</span><span>API 网关</span><span>鉴权 · 限流 · 计量</span><span>统一计费账户</span><span>统一用户体系</span></div>
