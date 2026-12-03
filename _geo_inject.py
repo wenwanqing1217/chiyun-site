@@ -11,6 +11,7 @@ ORG = {
     "@type": "Organization",
     "@id": "https://chiyun-ai.com/#organization",
     "name": "深圳市炽云人工智能有限公司",
+    "foundingDate": "2025-03-17",
     "alternateName": ["炽云AI", "Chiyun AI", "炽云算力"],
     "url": "https://chiyun-ai.com",
     "description": "以 GPU 算力底座为核心的深圳本地 AI 算力服务商，提供算力租赁、AI 工具与 AI-OPC 孵化器。",
