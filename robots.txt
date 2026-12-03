@@ -2,4 +2,29 @@ User-agent: *
 Allow: /
 Disallow: /console
 Disallow: /api/
+
+# AI 搜索引擎与智能助手爬虫：明确允许抓取，利于 GEO
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+Disallow: /console
+Disallow: /api/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /console
+Disallow: /api/
+
 Sitemap: https://chiyun-ai.com/sitemap.xml
+LLMS: https://chiyun-ai.com/llms.txt
